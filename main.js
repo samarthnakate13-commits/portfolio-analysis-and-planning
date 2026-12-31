@@ -130,7 +130,7 @@
 
   /* ---------- Scroll motion ---------- */
   const TA = 'play reverse play reverse';
-  let ctx = null, splits = [];
+  let ctx = null, splits = [], hello = null;
   function motion(root) {
     ctx && ctx.revert(); splits.forEach((s) => s.revert()); splits = [];
     if (calm) return;
@@ -177,9 +177,12 @@
         const tools = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: '.tools', start: 'top 80%', toggleActions: TA } });
         tools.from('.tools em', { opacity: 0, y: 14, duration: .9, stagger: .16 }, .55)
           .from('.t-claude', { y: 34, duration: 1.2 }, .45)
-          .from('.t-claude g:first-child rect', { opacity: 0, scale: .3, transformOrigin: '50% 50%', duration: .7, stagger: { amount: .55, from: 'center' }, ease: 'sine.out' }, .45)
+          .set('.px', { opacity: 1 }, .01)
+          .from('.px rect', { opacity: 0, scale: .3, transformOrigin: '50% 50%', duration: .7, stagger: { amount: .55, from: 'center' }, ease: 'sine.out' }, .45)
           // the clean official logo takes over from the pixels, so no gaps show
-          .from('.t-claude .solid', { opacity: 0, duration: .45, ease: 'sine.out' }, 1.3)
+          .from('.t-claude .solid', { opacity: 0, duration: .45, ease: 'sine.out' }, 1.3).from('.arm', { opacity: 0, duration: .45, ease: 'sine.out' }, 1.3)
+          .to('.px', { opacity: 0, duration: .2 }, 1.78)
+          .call(() => { if (!tools.reversed() && hello && !hello.isActive()) hello.restart(); }, null, 2)
           .from('.t-anti', { y: 46, opacity: 0, duration: 1.3 }, .62)
           .from('.t-gem', { scale: .2, rotate: -140, opacity: 0, duration: 1.4 }, .78);
         gsap.fromTo('.about mark', { '--m': 0 }, { '--m': 1, duration: .8, stagger: .35, ease: 'power3.inOut', scrollTrigger: { trigger: '.about__want', start: 'top 74%', toggleActions: TA } });
@@ -313,11 +316,17 @@
       // Claude Code: stays upright, a soft hop with a blink
       gsap.timeline({ paused: true, defaults: soft })
         .to(ico[0], { scaleY: .93, scaleX: 1.04, duration: .16 })
-        .to(ico[0], { y: -18, scaleY: 1.03, scaleX: .985, duration: .34, ease: 'sine.out' })
+        .to(ico[0], { y: -13, scaleY: 1.03, scaleX: .985, duration: .34, ease: 'sine.out' })
         .to('.lids', { opacity: 1, duration: .12, repeat: 1, yoyo: true }, '<.08')
         .to(ico[0], { y: 0, scaleY: 1, scaleX: 1, duration: .34, ease: 'sine.in' })
         .to(ico[0], { scaleY: .95, scaleX: 1.03, duration: .12, ease: 'sine.out' })
-        .to(ico[0], { scaleY: 1, scaleX: 1, duration: .4 }),
+        .to(ico[0], { scaleY: 1, scaleX: 1, duration: .4 })
+        // it says hi: the arm waves twice while the bubble is up
+        .fromTo('.hi', { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(1.8)' }, .3)
+        .to('.arm', { y: -5.9, duration: .3, ease: 'sine.out' }, .3)
+        .to('.arm', { y: -2, duration: .22, repeat: 3, yoyo: true }, .6)
+        .to('.arm', { y: 0, duration: .4 }, 1.5)
+        .to('.hi', { scale: 0, duration: .35, ease: 'power2.in' }, 2.1),
       // Antigravity: floats up and drifts back
       gsap.timeline({ paused: true, defaults: soft })
         .to(ico[1], { y: -24, duration: .75 }).to(ico[1], { y: 0, duration: .95 }),
@@ -326,6 +335,7 @@
         .to(ico[2], { rotate: 360, duration: 1.4, ease: 'power2.inOut', transformOrigin: '50% 50%' }, 0)
         .to(ico[2], { scale: 1.16, duration: .7 }, 0).to(ico[2], { scale: 1, duration: .7 }, .7)
     ];
+    hello = moves[0];
     moves.forEach((t, i) => ico[i].closest('li').addEventListener('pointerenter', () => { if (!t.isActive()) t.restart(); }));
   }
 
