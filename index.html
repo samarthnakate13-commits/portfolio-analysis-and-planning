@@ -46,21 +46,6 @@
           </div>
         </div>
       </div>
-
-      <div class="scene scene--cat">
-        <h2>What do people buy?</h2>
-        <p class="big"><b>45%</b> is clothing.</p>
-      </div>
-      <div class="scene scene--split">
-        <h2>Who brings in the money?</h2>
-        <p class="big"><b>73%</b> comes from people who don't subscribe.</p>
-      </div>
-      <div class="scene scene--strip">
-        <h2>So do subscribers spend more?</h2>
-        <p class="big"><b>No.</b> $59.49 an order, against $59.87.</p>
-        <a class="btn btn--sun" href="#ecommerce">See the analysis</a>
-      </div>
-      <div class="labels" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -77,17 +62,27 @@
       </div>
     </a>
 
-    <a class="proj proj--ecom" href="#ecommerce" data-nav="dark">
-      <div class="proj__in">
-        <h2 class="proj__t">Customer behaviour</h2>
-        <div class="proj__d"><p>What actually drives spending in an online clothing store?</p><span class="open">Open project</span></div>
-        <div class="proj__art duo" role="img" aria-label="Chart. Spend per order: $59.87 for non-subscribers, $59.49 for subscribers. Share of revenue: 73% and 27%.">
-          <div class="duo__g"><div class="duo__bars"><i style="--h:99%"><b>$59.87</b></i><i class="s" style="--h:98.4%"><b>$59.49</b></i></div><span>Spend per order</span></div>
-          <div class="duo__g"><div class="duo__bars"><i style="--h:99%"><b>73%</b></i><i class="s" style="--h:36.4%"><b>27%</b></i></div><span>Share of revenue</span></div>
-          <div class="duo__k"><span>Non-subscribers</span><span class="s">Subscribers</span></div>
+    <section class="tale" data-nav="dark" aria-labelledby="tale-t">
+      <div class="tale__in">
+        <canvas id="tale" aria-hidden="true"></canvas>
+        <h2 class="tale__t" id="tale-t">Customer behaviour</h2>
+        <div class="scene">
+          <h3>What do people buy?</h3>
+          <p class="big">45% is clothing.</p>
         </div>
+        <div class="scene">
+          <h3>Who brings in the money?</h3>
+          <p class="big">73% comes from people who don't subscribe.</p>
+        </div>
+        <div class="scene">
+          <h3>So do subscribers spend more?</h3>
+          <p class="big">No. $59.49 an order, against $59.87.</p>
+          <p class="then">So I'd tie the subscription to spending tiers.</p>
+        </div>
+        <div class="labels" aria-hidden="true"></div>
+        <a class="open tale__open" href="#ecommerce">Open project</a>
       </div>
-    </a>
+    </section>
 
     <a class="proj proj--yori" href="#yori" data-nav="light">
       <div class="proj__in">
@@ -141,10 +136,23 @@
       <div><dt>Statistics</dt><dd><span>Hypothesis testing</span><span>Confidence intervals</span><span>ANOVA</span><span>Regression</span><span>Correlation</span><span>Distributions</span></dd></div>
       <div><dt>Databases</dt><dd><span>MySQL</span><span>SQLite</span><span>Schema design</span><span>Normalisation</span></dd></div>
       <div><dt>Used in projects</dt><dd><span>FastAPI</span><span>React</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span><span>REST APIs</span><span>Git and GitHub</span></dd></div>
-      <div><dt>Computer science</dt><dd><span>Java</span><span>Data structures and algorithms</span><span>100+ LeetCode problems</span></dd></div>
+      <div><dt>Computer science</dt><dd><span>Java</span><span>Data structures and algorithms</span></dd></div>
       <div><dt>AI-assisted building</dt><dd><span>Claude Code</span><span>Antigravity</span></dd></div>
       <div class="now"><dt>Learning now</dt><dd><span>Machine learning with scikit-learn</span></dd></div>
     </dl>
+  </section>
+
+  <section class="leet" data-nav="light" aria-labelledby="lc-t">
+    <div class="leet__l">
+      <h2 id="lc-t"><b>100+</b> LeetCode problems solved in Java</h2>
+      <p class="badge"><b>50</b><span>Days Badge<br>2026</span></p>
+      <p class="leet__n">Joy Boy on LeetCode</p>
+    </div>
+    <ul class="leet__r">
+      <li style="--d:#fff" data-dots="68"><h3>Easy</h3><b>68</b></li>
+      <li style="--d:#FFD83D" data-dots="37"><h3>Medium</h3><b>37</b></li>
+      <li style="--d:#FF5C46" data-dots="3"><h3>Hard</h3><b>3</b></li>
+    </ul>
   </section>
 
   <section class="hacks" data-nav="dark" aria-labelledby="hk-t">

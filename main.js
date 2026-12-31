@@ -18,9 +18,25 @@
   if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
   const jump = (y) => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); };
 
-  /* ---------- Dots story ---------- */
-  const story = $('.story'), D = new Dots($('#dots')), scenes = $$('.scene'), labels = $('.labels');
-  let S = [], marks = [], intro = calm ? 1 : 0, p = 0, dirty = true;
+  /* ---------- Opening: the dots form the name, then scatter ---------- */
+  const story = $('.story'), D = new Dots($('#dots')), heroEl = $('.scene--name');
+  let S = [], intro = calm ? 1 : 0, hp = 0, dirty = true;
+  const edge = (w) => clamp(w * .044, 20, 72);
+  function buildHero() {
+    D.size(); const w = D.w, h = D.h, small = w <= 820, P = edge(w);
+    S = [D.cloud(), D.text(['SAMARTH', 'NAKATE'], small ? { x: P, y: h * .12, w: w - P * 2, h: h * .5 } : { x: P, y: h * .12, w: w - P * 2, h: h * .62 })]; dirty = true;
+  }
+  function renderHero() {
+    const t = calm ? 0 : clamp((hp - .06) / .94);
+    if (intro < 1) D.draw(S[0], S[1], intro, 0); else D.draw(S[1], S[0], t, 0);
+    const o = intro < 1 ? clamp((intro - .7) * 3.3) : 1 - clamp(t * 2.6);
+    heroEl.style.opacity = o; heroEl.style.visibility = o > .01 ? 'visible' : 'hidden'; heroEl.style.transform = calm ? '' : `translateY(${(intro < 1 ? (1 - o) * 60 : -t * 90).toFixed(1)}px)`;
+  }
+
+  /* ---------- E-commerce project: the same dots answer three questions ---------- */
+  const tale = $('.tale'), T = new Dots($('#tale')), scenes = $$('.scene', tale), labels = $('.labels', tale);
+  T.white = '#09090B'; T.sun = '#2563EB';
+  let TS = [], marks = [], p = 0, tDirty = true;
   const mark = (scene, txt, x, y, o = {}) => {
     const e = document.createElement(o.line ? 'i' : 'span');
     if (o.line) e.style.height = o.line + 'px'; else e.textContent = txt;
@@ -28,37 +44,34 @@
     if (o.mid) e.style.transform = 'translateX(-50%)';
     labels.append(e); marks.push([scene, e]);
   };
-  function build() {
-    D.size(); labels.textContent = ''; marks = [];
-    const w = D.w, h = D.h, small = w <= 820, pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || clamp(w * .044, 20, 72);
-    const P = clamp(w * .044, 20, 72);
-    const name = D.text(['SAMARTH', 'NAKATE'], small ? { x: P, y: h * .12, w: w - P * 2, h: h * .5 } : { x: P, y: h * .12, w: w - P * 2, h: h * .62 });
-    const box = small ? { x: P, y: 250, w: w - P * 2, h: h - 250 - 80 } : { x: w * .44, y: h * .15, w: w * .56 - P, h: h * .7 };
+  function buildTale() {
+    T.size(); labels.textContent = ''; marks = [];
+    const w = T.w, h = T.h, small = w <= 820, P = edge(w);
+    // On phones the chart starts under the longest text of its scene
+    const under = (i) => { const r = scenes[i]; return r.offsetTop + r.offsetHeight + 18; };
+    const area = (i, foot) => small ? { x: P, y: under(i), w: w - P * 2, h: h - under(i) - foot } : { x: w * .47, y: h * .13, w: w * .53 - P, h: h * .74 };
     const sum = (arr, k) => arr.reduce((a, v) => (a[v]++, a), Array(k).fill(0));
-    const c = D.columns(DATA.cat, sum([...DATA.cat], 4), box, small ? 10 : 22);
-    ['Clothing', 'Accessories', 'Footwear', 'Outerwear'].forEach((t, i) => mark(1, t, c.box.x + i * (c.cw + c.gap), box.y + box.h + 12));
-    const sb = small ? { ...box, y: 290, h: h - 290 - 90 } : box;
-    const s = D.columns(DATA.sub, [2847, 1053], sb, small ? 24 : 60);
-    mark(2, '2,847 non-subscribers', sb.x, sb.y + sb.h + 12, { w: s.cw }); mark(2, '1,053 subscribers', sb.x + s.cw + s.gap, sb.y + sb.h + 12, { s: 1, w: s.cw });
-    const tb = small ? { x: P, y: 300, w: w - P * 2, h: h - 300 - 130 } : { ...box, y: h * .2, h: h * .6 };
-    const t = D.strip(tb), y0 = t.base[0] - t.vs * t.maxes[0], y1 = t.base[1];
-    const mx = t.at(59.8); mark(3, '', mx, y0 - 14, { line: y1 - y0 + 14 }); mark(3, 'Average order', mx, y0 - 40, { mid: 1 });
-    mark(3, 'Non-subscribers', tb.x, t.base[0] + 8); mark(3, 'Subscribers', tb.x, t.base[1] + 8, { s: 1 });
-    mark(3, '$100', tb.x + tb.w - 38, t.base[1] + 8); if (!small) mark(3, '$20', tb.x + tb.w * .3, t.base[1] + 8, {}), marks.pop()[1].remove();
-    S = [name, c, s, t]; S.cloud = D.cloud(); dirty = true;
+    const b0 = area(0, 118), c = T.columns(DATA.cat, sum([...DATA.cat], 4), b0, small ? 10 : 22);
+    ['Clothing', 'Accessories', 'Footwear', 'Outerwear'].forEach((t, i) => mark(0, t, b0.x + i * (c.cw + c.gap), b0.y + b0.h + 12));
+    const b1 = area(1, 118), s = T.columns(DATA.sub, [2847, 1053], b1, small ? 24 : 60);
+    mark(1, '2,847 non-subscribers', b1.x, b1.y + b1.h + 12, { w: s.cw }); mark(1, '1,053 subscribers', b1.x + s.cw + s.gap, b1.y + b1.h + 12, { s: 1, w: s.cw });
+    const b2 = area(2, 112); b2.y += small ? 30 : h * .05; b2.h -= small ? 30 : h * .08;
+    const t = T.strip(b2), y0 = t.base[0] - t.vs * t.maxes[0], y1 = t.base[1], mx = t.at(59.8);
+    mark(2, '', mx - 2, y0 - 12, { line: y1 - y0 + 12 }); mark(2, 'Average order', mx, y0 - 36, { mid: 1 });
+    mark(2, 'Non-subscribers', b2.x, t.base[0] + 8); mark(2, 'Subscribers', b2.x, t.base[1] + 8, { s: 1 }); mark(2, '$100', b2.x + b2.w - 38, t.base[1] + 8);
+    TS = [T.cloud(), c, s, t]; tDirty = true;
   }
   const HOLD = .42;
-  function render() {
-    const f = p * 3, k = Math.min(2, Math.floor(f)), t0 = clamp((f - k - HOLD * .5) / (1 - HOLD)), t = calm ? Math.round(t0) : t0;
-    if (intro < 1) D.draw(S.cloud, S[0], intro, 0);
-    else D.draw(S[k], S[k + 1], t, k === 0 ? 0 : k === 1 ? t : 1);
+  function renderTale() {
+    // f runs 0 to 3: scattered, categories, who pays, order size
+    const f = calm ? Math.max(1, Math.round(p * 3)) : p * 3, k = Math.min(2, Math.floor(f)), t = calm ? f - k : clamp((f - k - HOLD * .5) / (1 - HOLD));
+    T.draw(TS[k], TS[k + 1], t, k === 0 ? 0 : k === 1 ? t : 1);
     scenes.forEach((e, i) => {
-      let o = i === k ? 1 - clamp(t * 3.2) : i === k + 1 ? clamp(t * 3.2 - 2.2) : 0;
-      if (intro < 1 && i === 0) o = clamp((intro - .7) * 3.3);
+      const o = i === k - 1 ? 1 - clamp(t * 3.2) : i === k ? clamp(t * 3.2 - 2.2) : 0;
       e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden';
-      e.style.transform = calm ? '' : `translateY(${(i === k ? -t * 90 : (1 - o) * 60).toFixed(1)}px)`;
+      e.style.transform = calm ? '' : `translateY(${(i === k - 1 ? -t * 90 : (1 - o) * 60).toFixed(1)}px)`;
     });
-    marks.forEach(([sc, e]) => { e.style.opacity = sc === k ? 1 - clamp(t * 5) : sc === k + 1 ? clamp(t * 6 - 5) : 0; });
+    marks.forEach(([sc, e]) => { e.style.opacity = sc === k - 1 ? 1 - clamp(t * 5) : sc === k ? clamp(t * 6 - 5) : 0; });
   }
 
   /* Last screen: the same dots say hi */
@@ -67,10 +80,11 @@
     B.size(); const w = B.w, h = B.h, P = clamp(w * .044, 20, 72), inH = $('.contact__in').offsetHeight;
     BS = [B.cloud(), B.text(['SAY HI'], { x: P, y: h * .12, w: w - P * 2, h: Math.max(90, h - inH - h * .17) })]; bDirty = true;
   }
-  const seen = { a: true, b: false };
+  const seen = { a: true, b: false, t: false };
+  new IntersectionObserver((e) => { seen.t = e[0].isIntersecting; tDirty = true; }).observe(tale);
   new IntersectionObserver((e) => { seen.a = e[0].isIntersecting; dirty = true; }).observe(story);
   new IntersectionObserver((e) => { seen.b = e[0].isIntersecting; bDirty = true; }).observe(bye);
-  [[D, '.stage'], [B, '.contact']].forEach(([d, s]) => {
+  [[D, '.stage'], [T, '.tale__in'], [B, '.contact']].forEach(([d, s]) => {
     if (calm || !matchMedia('(hover:hover)').matches) return;
     const el = $(s), m = d.mouse;
     el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); m.tx = e.clientX - r.left; m.ty = e.clientY - r.top; if (m.on < .01) { m.x = m.tx; m.y = m.ty; } m.go = 1; });
@@ -82,7 +96,8 @@
     return Math.abs(dx) + Math.abs(dy) > .3 || Math.abs(g - m.on) > .01;
   };
   gsap.ticker.add(() => {
-    if (!$('#home').hidden && seen.a && S.length) { if (follow(D.mouse) || dirty) { dirty = false; render(); } }
+    if (!$('#home').hidden && seen.a && S.length) { if (follow(D.mouse) || dirty) { dirty = false; renderHero(); } }
+    if (!$('#home').hidden && seen.t && TS.length) { if (follow(T.mouse) || tDirty) { tDirty = false; renderTale(); } }
     if (seen.b && BS.length) { if (follow(B.mouse) || bDirty) { bDirty = false; B.draw(BS[0], BS[1], bt, 1); } }
   });
 
@@ -114,13 +129,19 @@
         const enter = { trigger: c, start: 'top 75%', end: 'top top', scrub: .7 };
         gsap.fromTo(s.chars, { yPercent: 110 }, { yPercent: 0, stagger: .08, ease: 'power3.out', scrollTrigger: enter });
         gsap.fromTo(t, { fontStretch: '62%' }, { fontStretch: '125%', ease: 'power2.out', scrollTrigger: enter });
-        if (i < cards.length - 1) gsap.to(inn, { scale: .9, yPercent: -4, borderRadius: 28, opacity: .55, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
+        const over = c.nextElementSibling;
+        if (over) gsap.to(inn, { scale: .9, yPercent: -4, borderRadius: 28, opacity: .55, ease: 'none', scrollTrigger: { trigger: over, start: 'top bottom', end: 'top top', scrub: true } });
         const a = $$('.shot', c);
         if (a[0]) gsap.fromTo(a[0], { rotateX: 48, rotateZ: -7, yPercent: 46, scale: .84 }, { rotateX: 0, rotateZ: 0, yPercent: 0, scale: 1, ease: 'power2.out', scrollTrigger: enter });
         if (a[1]) gsap.fromTo(a[1], { yPercent: 170, rotateZ: 9 }, { yPercent: 0, rotateZ: 0, ease: 'power2.out', scrollTrigger: { ...enter, end: 'top -4%' } });
         const st = $('.stamp', c); if (st) gsap.from(st, { scale: 3.4, opacity: 0, rotate: 14, duration: .42, ease: 'power4.in', scrollTrigger: { trigger: c, start: 'top 12%', toggleActions: TA } });
-        const bars = $$('.duo__bars i', c); if (bars.length) gsap.from(bars, { scaleY: 0, stagger: .12, ease: 'power3.out', scrollTrigger: enter });
       });
+      if (root.id === 'home') {
+        const s = new SplitText('.tale__t', { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s);
+        const enter = { trigger: tale, start: 'top 75%', end: 'top top', scrub: .7 };
+        gsap.fromTo(s.chars, { yPercent: 110 }, { yPercent: 0, stagger: .04, ease: 'power3.out', scrollTrigger: enter });
+        gsap.fromTo('.tale__t', { fontStretch: '62%' }, { fontStretch: '125%', ease: 'power2.out', scrollTrigger: enter });
+      }
       const sky = $('.proj--sky', root);
       if (sky) {
         const sc = { trigger: sky, start: 'top 45%', end: 'top -2%', scrub: .8 };
@@ -143,15 +164,22 @@
       all('.hb i', (el) => gsap.from(el, { scaleX: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: TA } }));
       all('.cols', (el) => { gsap.from($$('i', el), { scaleY: 0, duration: 1, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 78%', toggleActions: TA } }); });
       all('.stars', (el) => gsap.from(el.children, { scale: 0, duration: .5, stagger: { each: .0016, from: 'random' }, ease: 'back.out(3)', scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: TA } }));
+      all('.pips', (el) => gsap.from(el.children, { scale: 0, y: -60, duration: .6, stagger: { amount: .7, from: 'random' }, ease: 'back.out(2)', scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: TA } }));
+      all('.badge b', (el) => gsap.from(el, { scale: 0, rotate: -120, duration: .9, ease: 'back.out(1.6)', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: TA } }));
       all('.plant, .lock', (el) => gsap.from(el.children, { scale: 0, duration: .5, stagger: .08, ease: 'back.out(2)', scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: TA } }));
       all('.removes li', (el) => gsap.fromTo(el, { '--cut': 0 }, { '--cut': 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 70%', end: 'top 42%', scrub: .5 } }));
       all('.next b', (el) => gsap.from(el, { yPercent: 70, ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom bottom', scrub: .5 } }));
 
-      if (root.id === 'home') ScrollTrigger.create({ trigger: story, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { p = s.progress; dirty = true; }, onRefresh: (s) => { p = s.progress; dirty = true; } });
+      if (root.id === 'home') {
+        const track = (trigger, start, end, set) => ScrollTrigger.create({ trigger, start, end, onUpdate: (s) => set(s.progress), onRefresh: (s) => set(s.progress) });
+        track(story, 'top top', 'bottom 35%', (v) => { hp = v; dirty = true; });
+        track(tale, 'top 45%', () => 'bottom ' + innerHeight * 2.25 + 'px', (v) => { p = v; tDirty = true; });
+        gsap.fromTo('.tale__in', { scale: 1, yPercent: 0, opacity: 1 }, { scale: .9, yPercent: -4, borderRadius: 28, opacity: .55, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.tale+.proj', start: 'top bottom', end: 'top top', scrub: true } });
+      }
       ScrollTrigger.create({ trigger: bye, start: 'top 70%', end: 'top 8%', scrub: true, onUpdate: (s) => { bt = s.progress; bDirty = true; }, onRefresh: (s) => { bt = s.progress; bDirty = true; } });
     });
   }
-  if (calm) addEventListener('scroll', () => { const r = story.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight)); dirty = true; }, { passive: true });
+  if (calm) addEventListener('scroll', () => { const r = tale.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight * 2.2)); tDirty = true; }, { passive: true });
 
   /* ---------- Nav ---------- */
   const nav = $('#nav'); let lastY = 0;
@@ -173,6 +201,7 @@
     if (current === 'home' && v !== 'home') homeY = scrollY;
     home.hidden = v !== 'home'; Object.entries(cases).forEach(([k, c]) => { c.hidden = k !== v; });
     const was = current; current = v; document.title = v === 'home' ? 'Samarth Nakate, Data Analyst' : cases[v].dataset.title + ', Samarth Nakate';
+    if (v === 'home' && S.length && !D.w) { buildHero(); buildTale(); }
     motion(v === 'home' ? home : cases[v]); if (lenis) lenis.resize(); ScrollTrigger.refresh();
     const el = hash && !cases[hash] && document.getElementById(hash);
     jump(v !== 'home' ? 0 : el && hash !== 'top' ? el.getBoundingClientRect().top + scrollY : was !== 'home' && !hash ? homeY : 0);
@@ -229,6 +258,9 @@
   const cmp = $('.cmp'); $('input', cmp).addEventListener('input', (e) => cmp.style.setProperty('--x', e.target.value + '%'));
   $('#stars').innerHTML = Array.from({ length: 561 }, (_, i) => `<i${[97, 288, 460].includes(i) ? ' class="f"' : ''}></i>`).join('');
 
+  /* ---------- LeetCode dots ---------- */
+  $$('[data-dots]').forEach((li) => li.insertAdjacentHTML('beforeend', '<div class="pips" aria-hidden="true">' + '<i></i>'.repeat(+li.dataset.dots) + '</div>'));
+
   /* ---------- Magnetic button (skill preset 3) ---------- */
   if (!calm && matchMedia('(hover:hover)').matches) $$('.magnetic').forEach((el) => {
     const x = gsap.quickTo(el, 'x', { duration: .5, ease: 'elastic.out(1,.4)' }), y = gsap.quickTo(el, 'y', { duration: .5, ease: 'elastic.out(1,.4)' });
@@ -239,13 +271,13 @@
   /* ---------- Start ---------- */
   async function start() {
     try { const f = new FontFace('Archivo Wide', 'url(assets/fonts/archivo.woff2)', { weight: '100 900', stretch: '62% 125%' }); await f.load(); document.fonts.add(f); await document.fonts.load('900 100px Archivo'); } catch (e) { /* falls back to Arial Black */ }
-    build(); buildBye();
+    buildHero(); buildTale(); buildBye();
     const h = location.hash.slice(1); show(view(h), h);
     if (cases[h] || calm || scrollY > 10) { intro = 1; if (cases[h]) enter(h); } else {
       const o = { v: 0 }; gsap.to(o, { v: 1, duration: 2.1, ease: 'power1.inOut', delay: .15, onUpdate: () => { intro = o.v; dirty = true; } });
     }
     let w = innerWidth, ht = innerHeight, tm;
-    addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (innerWidth === w && Math.abs(innerHeight - ht) < 120) return; w = innerWidth; ht = innerHeight; if (current === 'home') build(); buildBye(); ScrollTrigger.refresh(); }, 180); });
+    addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (innerWidth === w && Math.abs(innerHeight - ht) < 120) return; w = innerWidth; ht = innerHeight; if (current === 'home') { buildHero(); buildTale(); } buildBye(); ScrollTrigger.refresh(); }, 180); });
   }
   start();
 })();

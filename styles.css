@@ -35,11 +35,11 @@ h1,h2,h3{line-height:1;text-wrap:balance}
 .wipe span{font-weight:900;font-size:clamp(44px,12vw,200px);line-height:.95;text-align:center;padding:0 4vw}
 
 /* Story */
-.story{height:520vh;height:520svh;background:var(--blue);color:#fff}
+.story{height:170vh;height:170svh;background:var(--blue);color:#fff}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#dots,#bye{position:absolute;inset:0;width:100%;height:100%}
+#dots,#bye,#tale{position:absolute;inset:0;width:100%;height:100%}
 .scene{position:absolute;inset:0;padding:0 var(--pad);pointer-events:none}
-.js .scene:not(.scene--name){opacity:0;visibility:hidden}
+.js .tale .scene{opacity:0;visibility:hidden}
 .scene a{pointer-events:auto}
 .js .name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .name{font-weight:900;font-stretch:125%;font-size:15vw}
@@ -47,23 +47,16 @@ h1,h2,h3{line-height:1;text-wrap:balance}
 .hero__role{font-weight:700;font-size:clamp(24px,2.7vw,42px);line-height:1.08}
 .hero__dots{max-width:23ch;font-size:18px;line-height:1.35}
 .hero__cta{display:flex;gap:12px;flex-wrap:wrap}
-.scene h2{position:absolute;top:13vh;font-size:clamp(20px,1.9vw,30px);font-weight:600}
-.scene .big{position:absolute;top:calc(13vh + 2.6em*1);font-weight:800;line-height:1.02;font-size:clamp(34px,4.3vw,72px);max-width:8.6em;margin-top:0;text-wrap:balance}
-.scene .big{top:calc(13vh + 48px)}
-.scene .big b{color:var(--sun);font-weight:900}
-.scene--cat .big b,.scene--strip .big b{color:inherit}
-.scene>.btn{position:absolute;bottom:clamp(28px,8vh,80px)}
 .labels span{position:absolute;font-weight:600;font-size:16px;white-space:nowrap;opacity:0;line-height:1.2}
-.labels span.s{color:var(--sun)}
-.labels i{position:absolute;width:3px;background:var(--ink);opacity:0;transform-origin:top}
+.labels span.s{color:#1D4ED8}
+.labels i{position:absolute;width:4px;background:#D42A12;opacity:0;transform-origin:top}
 
 /* Featured projects */
 .work{background:var(--ink)}
 .proj{display:block;position:sticky;top:0;height:100vh;height:100svh;text-decoration:none;overflow:hidden;color:var(--fg);background:var(--ink)}
 .proj__in{position:absolute;inset:0;background:var(--bg);overflow:hidden;transform-origin:50% 0;will-change:transform}
-.proj--mirai{--bg:#F3EEE3;--fg:#111;--ac:#D9541E}.proj--ecom{--bg:#FFD83D;--fg:#09090B;--ac:#09090B}.proj--yori{--bg:#26323D;--fg:#fff;--ac:#F0A074}.proj--sky{--bg:#0D0B21;--fg:#fff;--ac:#FFD83D}
+.proj--mirai{--bg:#F3EEE3;--fg:#111;--ac:#D9541E}.proj--yori{--bg:#26323D;--fg:#fff;--ac:#F0A074}.proj--sky{--bg:#0D0B21;--fg:#fff;--ac:#FFD83D}
 .proj__t{position:absolute;left:calc(var(--pad) - .04em);top:11vh;font-weight:900;font-stretch:125%;font-size:clamp(64px,15.5vw,270px);line-height:.8;letter-spacing:-.03em;color:var(--ac);z-index:2}
-.proj--ecom .proj__t{font-size:clamp(42px,5.7vw,110px);max-width:7em;line-height:.88}
 .proj__d{position:absolute;left:var(--pad);bottom:clamp(28px,7vh,72px);width:min(24vw,360px);z-index:3}
 .proj__d p{font-size:clamp(20px,1.75vw,28px);line-height:1.18;font-weight:600;margin-bottom:26px}
 .open{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:700;border-bottom:3px solid}
@@ -75,15 +68,7 @@ h1,h2,h3{line-height:1;text-wrap:balance}
 .shot--b{width:58%;left:-1vw;bottom:7vh;border-radius:12px}
 .proj--yori .proj__art{top:33vh}.proj--yori .shot{width:98%;right:-3vw;top:3vh}
 .stamp{position:absolute;right:9vw;bottom:9vh;font-weight:900;font-stretch:125%;font-size:clamp(48px,9vw,150px);line-height:1;padding:.08em .22em;border:.09em solid #FF5C46;color:#FF5C46;transform:rotate(-9deg);background:#26323D}
-.duo{left:44vw;right:var(--pad);top:14vh;bottom:7vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:18px clamp(24px,5vw,90px)}
-.duo__g{display:grid;grid-template-rows:1fr auto;gap:12px;font-weight:700;font-size:18px}
-.duo__bars{display:flex;align-items:flex-end;gap:8px;border-bottom:3px solid}
-.duo__bars i{flex:1;height:var(--h);background:var(--ink);color:#fff;font-style:normal;position:relative;transform-origin:bottom;overflow:hidden}
-.duo__bars i b{position:absolute;left:12px;top:12px;font-size:clamp(20px,2.6vw,44px);font-weight:900;line-height:1}
 i.s{background:var(--blue)!important}
-.duo__k{grid-column:1/-1;display:flex;gap:28px;font-weight:600}
-.duo__k span::before,.hb__k span::before,.cmp__k span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:9px;background:var(--ink);vertical-align:-1px}
-.duo__k .s::before,.hb__k .s::before{background:var(--blue)}
 .proj--sky .proj__art{inset:-6vh 0;perspective:none}
 .proj--sky .proj__art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .proj--sky .proj__in::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0D0B21d9,#0D0B2166 45%,#0D0B2100 70%)}
@@ -91,6 +76,18 @@ i.s{background:var(--blue)!important}
 .audit{clip-path:inset(0 0 0 100%)}
 .scan{position:absolute;top:0;bottom:0;width:3px;left:100%;background:var(--sun);box-shadow:0 0 24px var(--sun)}
 .credit{position:absolute;right:var(--pad);bottom:20px;z-index:3;font-size:14px}
+
+/* The e-commerce project, told by its own data */
+.tale{height:580vh;height:580svh;position:relative;color:var(--ink);background:var(--ink)}
+.tale+.proj{margin-top:-100vh;margin-top:-100svh}
+.tale__in{position:sticky;top:0;height:100vh;height:100svh;background:var(--sun);overflow:hidden;transform-origin:50% 0}
+.tale__t{position:absolute;left:var(--pad);top:11vh;font-weight:900;font-stretch:125%;font-size:clamp(42px,5.4vw,104px);line-height:.88;letter-spacing:-.03em;max-width:7em;z-index:2}
+.tale .scene{top:39vh;bottom:auto;right:auto;width:42vw}
+.tale h3{font-size:clamp(19px,1.7vw,27px);font-weight:600;margin-bottom:14px}
+.tale .big{font-weight:800;font-size:clamp(27px,3.3vw,58px);line-height:1.03;letter-spacing:-.015em;text-wrap:balance}
+.tale .then{font-weight:600;font-size:clamp(19px,1.7vw,28px);line-height:1.2;margin-top:18px;max-width:18em}
+.tale__open{position:absolute;left:var(--pad);bottom:clamp(28px,7vh,72px);text-decoration:none;z-index:3}
+@media(hover:hover){.tale__open:hover::after{transform:translateX(10px)}}
 
 /* Lists */
 .h{font-weight:900;font-stretch:125%;font-size:clamp(34px,5vw,84px);letter-spacing:-.02em;margin-bottom:clamp(28px,5vw,64px);line-height:.95}
@@ -124,8 +121,22 @@ i.s{background:var(--blue)!important}
 @media(hover:hover){.skills dl:hover dd span{color:#71717A}.skills dl>div:hover dd span{color:var(--blue)}}
 .skills .now dd span{background:var(--sun);color:var(--ink)!important;padding:.12em .4em}
 
+/* LeetCode: one dot per problem */
+.leet{background:var(--ink);color:#fff;padding:clamp(80px,11vw,170px) var(--pad);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,7vw,120px)}
+.leet h2{font-weight:700;font-size:clamp(24px,2.7vw,44px);line-height:1.1;max-width:13em}
+.leet h2 b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(88px,13vw,220px);line-height:.85;letter-spacing:-.04em;margin-bottom:.14em}
+.leet__l{display:flex;flex-direction:column;align-items:flex-start}
+.badge{display:flex;align-items:center;gap:18px;margin:clamp(32px,4vw,60px) 0;font-weight:700;font-size:22px;line-height:1.15}
+.badge b{width:96px;height:108px;display:grid;place-items:center;background:var(--sun);color:var(--ink);font-weight:900;font-size:46px;letter-spacing:-.04em;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.leet__n{margin-top:auto;font-weight:600;font-size:18px}
+.leet__r{display:grid;gap:clamp(28px,3.4vw,52px);align-content:center}
+.leet__r li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:14px;color:var(--d)}
+.leet__r h3{font-weight:700;font-size:clamp(22px,2.1vw,34px)}
+.leet__r li>b{font-weight:900;font-size:clamp(30px,3.2vw,52px);line-height:1}
+.pips{grid-column:1/-1;display:grid;grid-template-columns:repeat(17,1fr);gap:clamp(5px,.7vw,11px)}
+.pips i{aspect-ratio:1;border-radius:50%;background:var(--d)}
+
 /* Hackathons */
-.hacks{padding-top:0}
 .hacks li{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:8px 40px;align-items:baseline;padding:24px 0;border-top:2px solid var(--ink)}
 .hacks h3{font-size:clamp(24px,2.5vw,40px);font-weight:800}.hacks p{font-size:18px}.hacks b{font-size:18px;min-width:7em;text-align:right}
 
@@ -257,23 +268,20 @@ input[type=range]{-webkit-appearance:none;appearance:none;background:none;width:
 @media(max-width:820px){
   body{font-size:16px}
   .nav__name{font-size:16px}.nav nav{gap:14px}.nav nav a{font-size:15px}
-  .story{height:460vh;height:460svh}
   .hero{grid-template-columns:1fr;gap:18px}.hero__dots{max-width:none;font-size:17px}
-  .scene h2{top:88px;font-size:19px}.scene .big{top:120px;font-size:32px;max-width:none;right:var(--pad);left:var(--pad)}
-  .scene>.btn{left:var(--pad);bottom:24px}
   .labels span{font-size:14px}
-  .proj__t,.proj--ecom .proj__t{top:84px}
-  .proj__t{font-size:25vw}.proj--sky .proj__t{font-size:16.6vw}.proj--ecom .proj__t{font-size:12.4vw}
-  .proj__d,.proj--sky .proj__d{width:auto;right:var(--pad);bottom:22px}.proj__d p{margin-bottom:10px;font-size:20px}
+  .tale__t{top:84px;font-size:12.2vw}
+  .tale .scene{top:calc(100px + 21.5vw);width:100%}.tale h3{font-size:18px;margin-bottom:6px}.tale .big{font-size:25px}.tale .then{font-size:18px;margin-top:6px;max-width:none}
+  .tale__open{bottom:18px}
+  .proj__t,  .proj__t{font-size:25vw}.proj--sky .proj__t{font-size:16.6vw}  .proj__d,.proj--sky .proj__d{width:auto;right:var(--pad);bottom:22px}.proj__d p{margin-bottom:10px;font-size:20px}
   .proj__art{left:var(--pad);right:0;top:calc(100px + 26vw);bottom:160px}
   .proj--mirai .shot--a{width:150%;left:0;right:auto;max-width:none}.proj--mirai .shot--b{width:92%;left:0;bottom:0}
   .proj--yori .proj__art{top:calc(110px + 26vw)}.proj--yori .shot{width:210%;max-width:none;left:0;right:auto;top:0}
   .stamp{right:22px;bottom:12%;font-size:20vw}
-  .duo{left:var(--pad);right:var(--pad);top:calc(110px + 25vw);bottom:170px;gap:14px 20px}.duo__g{font-size:16px}.duo__bars i b{left:7px;top:8px;font-size:17px}
   .proj--sky .proj__art{inset:0}.proj--sky .proj__in::after{background:linear-gradient(#0D0B2199,#0D0B2100 35%,#0D0B2100 55%,#0D0B21e6 85%)}
   .credit{bottom:auto;top:calc(92px + 18vw)}
   .rows li,.hacks li{grid-template-columns:1fr;gap:10px}.hacks b{text-align:left}
-  .about__b,.two,.proof,.sqlrow,.try__grid,.pair{grid-template-columns:1fr}
+  .leet,.about__b,.two,.proof,.sqlrow,.try__grid,.pair{grid-template-columns:1fr}
   .own div{min-height:200px;padding:18px}
   .skills dl>div{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr;gap:14px}

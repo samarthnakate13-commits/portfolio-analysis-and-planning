@@ -1,6 +1,6 @@
 # Samarth Nakate, portfolio
 
-3,900 dots, one per purchase in my e-commerce project, form my name and rearrange into charts as you scroll.
+3,900 dots, one per purchase in my e-commerce project, form my name. In the projects section the same dots rearrange into charts.
 
 Plain HTML, CSS and JavaScript. Nothing to install or build.
 
