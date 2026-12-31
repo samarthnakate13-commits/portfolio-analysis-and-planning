@@ -2,6 +2,7 @@
 window.SITE = {
   email: 'samarthnakate13@gmail.com',
   github: 'https://github.com/samarthnakate13-commits',
+  leetcode: 'https://leetcode.com/u/1g0WjfwTSW/',
   linkedin: '',
   tableau: '',
   resume: '',       // example: 'assets/resume.pdf'

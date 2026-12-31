@@ -165,10 +165,26 @@
       });
       if (root.id === 'home') {
         // Masthead: the letters rise and widen, then the marker is drawn over what I want
-        const t = $('.about__t'), s = new SplitText(t, { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s);
+        const t = $('.about__t'), hi = $('.about__i'), s = new SplitText(t, { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s);
         const st = { trigger: t, start: 'top 95%', end: 'top 25%', scrub: .7 };
         gsap.fromTo(s.chars, { yPercent: 112 }, { yPercent: 0, stagger: .06, ease: 'power3.out', scrollTrigger: st });
         gsap.fromTo(t, { fontStretch: '62%' }, { fontStretch: '125%', ease: 'power2.out', scrollTrigger: st });
+        const s2 = new SplitText(hi, { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s2);
+        gsap.from(s2.chars, { yPercent: 115, rotate: 5, duration: .8, stagger: .025, ease: 'expo.out', scrollTrigger: { trigger: hi, start: 'top 84%', toggleActions: TA } });
+        gsap.from('.more-x', { y: 50, opacity: 0, duration: .8, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.more-x', start: 'top 92%', toggleActions: TA } });
+
+        // The three tools, each moving like its name
+        const tools = gsap.timeline({ scrollTrigger: { trigger: '.tools', start: 'top 82%', toggleActions: TA } });
+        // Claude Code: drawn pixel by pixel like its start screen, then a blink and a hop
+        tools.from('.t-claude g:first-child rect', { opacity: 0, duration: .01, stagger: .035 }, .35)
+          .fromTo('.lids', { scaleY: 0 }, { scaleY: 1, duration: .07, repeat: 3, yoyo: true, repeatDelay: .05 }, '+=.15')
+          .to('.t-claude', { keyframes: [{ y: -16, duration: .16, ease: 'power2.out' }, { y: 0, duration: .16, ease: 'power2.in' }, { y: -9, duration: .12, ease: 'power2.out' }, { y: 0, duration: .12, ease: 'power2.in' }] }, '+=.05')
+          // Antigravity: lifts off, overshoots and settles, weightless
+          .from('.t-anti', { y: 130, scaleY: .5, opacity: 0, duration: .8, ease: 'power3.out' }, .5)
+          .to('.t-anti', { keyframes: [{ y: -20, duration: .6, ease: 'sine.out' }, { y: 0, duration: .9, ease: 'sine.inOut' }] }, 1.25)
+          // Gemini: the star turns as it opens, then twinkles once
+          .from('.t-gem', { scale: 0, rotate: -270, duration: 1.1, ease: 'expo.out' }, .75)
+          .to('.t-gem', { keyframes: [{ scale: .72, rotate: 45, duration: .2 }, { scale: 1.14, rotate: 90, duration: .28 }, { scale: 1, duration: .3 }], ease: 'power2.inOut' }, 1.95);
         gsap.fromTo('.about mark', { '--m': 0 }, { '--m': 1, duration: .8, stagger: .35, ease: 'power3.inOut', scrollTrigger: { trigger: '.about__want', start: 'top 74%', toggleActions: TA } });
         gsap.fromTo('.about .cgpa, .about__photo', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'power2.inOut', scrollTrigger: { trigger: '.about__spread', start: 'top 85%', end: 'top 35%', scrub: .6 } });
       }

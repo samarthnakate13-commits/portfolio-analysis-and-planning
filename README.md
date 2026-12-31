@@ -16,4 +16,4 @@ Plain HTML, CSS and JavaScript. Nothing to install or build.
 Run `python3 -m http.server` in this folder, then open http://localhost:8000
 
 ## Credits
-GSAP, Lenis, and the Archivo typeface (SIL Open Font License). Hubble image: NASA/ESA. Built with AI coding tools.
+GSAP, Lenis, and the Archivo typeface (SIL Open Font License). Hubble image: NASA/ESA. Tool logos belong to Anthropic and Google; files from Lobe Icons (MIT). Built with AI coding tools.
