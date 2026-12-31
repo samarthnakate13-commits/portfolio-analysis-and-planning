@@ -40,13 +40,14 @@
       if ('fontStretch' in g) g.fontStretch = H / W > .55 ? (this.w <= 820 ? 'ultra-condensed' : 'extra-condensed') : 'normal';
       const font = (s) => `900 ${s}px "Archivo Wide", Archivo, Arial Black, sans-serif`, gapY = H * .05;
       const lh = (H - gapY * (lines.length - 1)) / lines.length;
-      let y0 = 0;
+      let y0 = 0; const rows = [];
       lines.forEach((l) => {
         g.setTransform(1, 0, 0, 1, 0, 0); g.font = font(200);
         const m = g.measureText(l), mw = m.actualBoundingBoxRight + m.actualBoundingBoxLeft, mh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
         const sx = W / mw, sy = Math.min(lh / mh, sx * (this.w <= 820 ? 2.5 : 1.6));
         g.setTransform(sx, 0, 0, sy, m.actualBoundingBoxLeft * sx, y0 + m.actualBoundingBoxAscent * sy);
-        g.fillText(l, 0, 0); y0 += mh * sy + gapY;
+        g.fillText(l, 0, 0);
+        rows.push({ end: y0 + mh * sy + gapY / 2, cuts: [...l].map((_, k) => (g.measureText(l.slice(0, k + 1)).width + m.actualBoundingBoxLeft) * sx) }); y0 += mh * sy + gapY;
       });
       const d = g.getImageData(0, 0, W, H).data, on = (x, y) => d[((y | 0) * W + (x | 0)) * 4 + 3] > 120;
       let lo = 1, hi = 30, pts = [];
@@ -58,7 +59,10 @@
       const n = pts.length / 2 || 1, o = new Float32Array(N * 2);
       // Shuffle so neighbours in the data do not travel together
       for (let i = 0; i < N; i++) { const j = (i * 1571) % N % n; o[i * 2] = box.x + pts[j * 2]; o[i * 2 + 1] = box.y + pts[j * 2 + 1]; }
-      return { p: o, r: hi * .43, bottom: box.y + y0 };
+      // Which letter of its line each dot belongs to
+      const letter = new Uint8Array(N);
+      for (let i = 0; i < N; i++) { const q = rows.find((e) => o[i * 2 + 1] - box.y <= e.end) || rows[rows.length - 1], k = q.cuts.findIndex((c) => o[i * 2] - box.x <= c); letter[i] = k < 0 ? q.cuts.length - 1 : k; }
+      return { p: o, letter, box, r: hi * .43, bottom: box.y + y0 };
     }
     // Unit chart: columns whose heights are the counts
     columns(keys, count, box, gap) {
@@ -86,6 +90,37 @@
       }
       return { p: o, r: Math.min(vs, step) * .42, base, at: (v) => box.x + (v - a0 + .5) * step, box, vs, maxes };
     }
+    // Opening: one dot falls, bounces, bursts into all 3,900, and they snap into the name letter by letter.
+    // s is the time in seconds; it is finished at Dots.BURST.
+    burst(name, s) {
+      const g = this.x, w = this.w, h = this.h, cx = w / 2, cy = h * .52, R = Math.max(15, Math.min(30, w * .021));
+      g.clearRect(0, 0, w, h); g.fillStyle = this.white; g.beginPath();
+      const HIT = .46, LAND = 1.04, OUT = 1.13, SNAP = 1.62;
+      if (s < OUT) {
+        // One dot. It stretches with speed, squashes when it lands, and swells just before it bursts.
+        let y, sx = 1, sy = 1;
+        if (s < HIT) { const u = s / HIT; y = -R * 2 + (cy + R * 2) * u * u; sy = 1 + u * .45; sx = 1 / sy; }
+        else if (s < LAND) { const u = (s - HIT) / (LAND - HIT), v = Math.abs(2 * u - 1); y = cy - h * .24 * 4 * u * (1 - u); sy = 1 + v * .28; sx = 1 / sy; }
+        else y = cy;
+        const near = (t0, d) => { const u = (s - t0) / d; return u > 0 && u < 1 ? Math.sin(u * Math.PI) : 0; };
+        const q = near(HIT - .015, .13) * .62 + (s >= LAND ? Math.sin(clamp((s - LAND) / (OUT - LAND)) * Math.PI / 2) * .85 : 0);
+        sx *= 1 + q; sy *= 1 - q * .55;
+        g.ellipse(cx, y + R * (1 - sy), R * sx, R * sy, 0, 0, 6.2832); g.fill(); return;
+      }
+      const e = 1 - Math.pow(1 - clamp((s - OUT) / (SNAP - OUT + .12)), 4), fall = Math.max(0, s - OUT) ** 2 * h * .045, P = name.p, far = Math.hypot(w, h) * .5;
+      for (let i = 0; i < N; i++) {
+        const a = i * 2.39996, k = rnd[(i * 7 + 3) % N], d = Math.sqrt(rnd[i]) * (.55 + .75 * k * k + .25 * rnd[(i * 13 + 5) % N]);
+        const bx = cx + Math.cos(a) * d * far * e, by = cy + Math.sin(a) * d * far * e + fall;
+        // Letters land left to right; every dot overshoots a little
+        const u = clamp((s - SNAP - name.letter[i] * .1 - k * .07) / .46), z = u - 1, v = u <= 0 ? 0 : 1 + 2.35 * z * z * z + 1.35 * z * z;
+        let x = bx + (P[i * 2] - bx) * v, y = by + (P[i * 2 + 1] - by) * v;
+        // One ripple runs through the finished name
+        const wv = (s - 2.66 - (P[i * 2] - name.box.x) / name.box.w * .34) / .3; if (wv > 0 && wv < 1) y -= Math.sin(wv * Math.PI) * Math.min(16, h * .018);
+        const m = clamp((s - OUT) / .5), r = (R * .34) * (1 - m) + name.r * m;
+        g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832);
+      }
+      g.fill();
+    }
     // t: 0 to 1 between shapes a and b. tint: 0 white, 1 subscribers yellow.
     draw(a, b, t, tint) {
       const g = this.x, A = a.p, B = b.p, m = this.mouse, R = Math.min(120, this.w * .11);
@@ -109,5 +144,6 @@
       }
     }
   }
+  Dots.BURST = 3.35;
   window.Dots = Dots; window.DATA = { N, amount, cat, sub };
 })();

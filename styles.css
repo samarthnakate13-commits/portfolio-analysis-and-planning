@@ -15,6 +15,7 @@ h1,h2,h3{line-height:1;text-wrap:balance}
 /* Nav */
 .nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:10px var(--pad);color:#fff;transition:color .35s,transform .5s var(--ease)}
 .nav.dark{color:var(--ink)}.nav.up{transform:translateY(-110%)}
+.opening .nav{transform:translateY(-110%)}
 .nav a{text-decoration:none;font-weight:600;font-size:16px;display:inline-flex;align-items:center;min-height:44px}
 .nav nav{display:flex;gap:clamp(16px,2.4vw,36px)}
 .nav nav a{background:linear-gradient(currentColor,currentColor) 0 calc(50% + 12px)/0 2px no-repeat;transition:background-size .4s var(--ease)}

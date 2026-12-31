@@ -22,7 +22,7 @@
 
   /* ---------- Opening: the dots form the name, then scatter ---------- */
   const story = $('.story'), D = new Dots($('#dots')), heroEl = $('.scene--name');
-  let S = [], intro = calm ? 1 : 0, hp = 0, dirty = true;
+  const END = Dots.BURST; let S = [], clock = calm ? END : 0, hp = 0, dirty = true;
   const edge = (w) => clamp(w * .044, 20, 72);
   function buildHero() {
     D.size(); const w = D.w, h = D.h, small = w <= 820, P = edge(w);
@@ -30,9 +30,9 @@
   }
   function renderHero() {
     const t = calm ? 0 : clamp((hp - .06) / .94);
-    if (intro < 1) D.draw(S[0], S[1], intro, 0); else D.draw(S[1], S[0], t, 0);
-    const o = intro < 1 ? clamp((intro - .7) * 3.3) : 1 - clamp(t * 2.6);
-    heroEl.style.opacity = o; heroEl.style.visibility = o > .01 ? 'visible' : 'hidden'; heroEl.style.transform = calm ? '' : `translateY(${(intro < 1 ? (1 - o) * 60 : -t * 90).toFixed(1)}px)`;
+    const on = clock < END; if (on) D.burst(S[1], clock); else D.draw(S[1], S[0], t, 0);
+    const rise = 1 - Math.pow(1 - clamp((clock - 2.3) / .7), 4), o = on ? rise : 1 - clamp(t * 2.6);
+    heroEl.style.opacity = o; heroEl.style.visibility = o > .01 ? 'visible' : 'hidden'; heroEl.style.transform = calm ? '' : `translateY(${(on ? (1 - rise) * 130 : -t * 90).toFixed(1)}px)`;
   }
 
   /* ---------- E-commerce card: the dots settle into who pays ---------- */
@@ -320,8 +320,13 @@
     try { const f = new FontFace('Archivo Wide', 'url(assets/fonts/archivo.woff2)', { weight: '100 900', stretch: '62% 125%' }); await f.load(); document.fonts.add(f); await document.fonts.load('900 100px Archivo'); } catch (e) { /* falls back to Arial Black */ }
     buildBye();
     const h = location.hash.slice(1); show(view(h), h);
-    if (cases[h] || calm || scrollY > 10) { intro = 1; if (cases[h]) enter(h); } else {
-      const o = { v: 0 }; gsap.to(o, { v: 1, duration: 2.1, ease: 'power1.inOut', delay: .15, onUpdate: () => { intro = o.v; dirty = true; } });
+    if (cases[h]) { clock = END; enter(h); } else if (calm || h || scrollY > 10) clock = END; else {
+      // Play the opening. Scrolling, tapping or any key skips to the finished name.
+      const root = document.documentElement, o = { s: 0 }, skips = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const done = () => { tw.kill(); clock = END; dirty = true; root.classList.remove('opening'); skips.forEach((n) => removeEventListener(n, done)); };
+      root.classList.add('opening');
+      const tw = gsap.to(o, { s: END, duration: END, ease: 'none', delay: .1, onUpdate: () => { clock = o.s; dirty = true; if (clock > 2.3) root.classList.remove('opening'); }, onComplete: done });
+      skips.forEach((n) => addEventListener(n, done, { passive: true }));
     }
     let w = innerWidth, ht = innerHeight, tm;
     addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (innerWidth === w && Math.abs(innerHeight - ht) < 120) return; w = innerWidth; ht = innerHeight; if (current === 'home') { buildHero(); buildCard(); } else if (current === 'ecommerce') buildTale(); buildBye(); ScrollTrigger.refresh(); }, 180); });
