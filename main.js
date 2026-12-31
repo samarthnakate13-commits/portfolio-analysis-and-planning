@@ -173,18 +173,15 @@
         gsap.from(s2.chars, { yPercent: 115, rotate: 5, duration: .8, stagger: .025, ease: 'expo.out', scrollTrigger: { trigger: hi, start: 'top 84%', toggleActions: TA } });
         gsap.from('.more-x', { y: 50, opacity: 0, duration: .8, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: '.more-x', start: 'top 92%', toggleActions: TA } });
 
-        // The three tools, each moving like its name
-        const tools = gsap.timeline({ scrollTrigger: { trigger: '.tools', start: 'top 82%', toggleActions: TA } });
-        // Claude Code: drawn pixel by pixel like its start screen, then a blink and a hop
-        tools.from('.t-claude g:first-child rect', { opacity: 0, duration: .01, stagger: .035 }, .35)
-          .fromTo('.lids', { scaleY: 0 }, { scaleY: 1, duration: .07, repeat: 3, yoyo: true, repeatDelay: .05 }, '+=.15')
-          .to('.t-claude', { keyframes: [{ y: -16, duration: .16, ease: 'power2.out' }, { y: 0, duration: .16, ease: 'power2.in' }, { y: -9, duration: .12, ease: 'power2.out' }, { y: 0, duration: .12, ease: 'power2.in' }] }, '+=.05')
-          // Antigravity: lifts off, overshoots and settles, weightless
-          .from('.t-anti', { y: 130, scaleY: .5, opacity: 0, duration: .8, ease: 'power3.out' }, .5)
-          .to('.t-anti', { keyframes: [{ y: -20, duration: .6, ease: 'sine.out' }, { y: 0, duration: .9, ease: 'sine.inOut' }] }, 1.25)
-          // Gemini: the star turns as it opens, then twinkles once
-          .from('.t-gem', { scale: 0, rotate: -270, duration: 1.1, ease: 'expo.out' }, .75)
-          .to('.t-gem', { keyframes: [{ scale: .72, rotate: 45, duration: .2 }, { scale: 1.14, rotate: 90, duration: .28 }, { scale: 1, duration: .3 }], ease: 'power2.inOut' }, 1.95);
+        // The three tools glide in one after another, once their box has opened
+        const tools = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: '.tools', start: 'top 80%', toggleActions: TA } });
+        tools.from('.tools em', { opacity: 0, y: 14, duration: .9, stagger: .16 }, .55)
+          .from('.t-claude', { y: 34, duration: 1.2 }, .45)
+          .from('.t-claude g:first-child rect', { opacity: 0, scale: .3, transformOrigin: '50% 50%', duration: .7, stagger: { amount: .55, from: 'center' }, ease: 'sine.out' }, .45)
+          // the clean official logo takes over from the pixels, so no gaps show
+          .from('.t-claude .solid', { opacity: 0, duration: .45, ease: 'sine.out' }, 1.3)
+          .from('.t-anti', { y: 46, opacity: 0, duration: 1.3 }, .62)
+          .from('.t-gem', { scale: .2, rotate: -140, opacity: 0, duration: 1.4 }, .78);
         gsap.fromTo('.about mark', { '--m': 0 }, { '--m': 1, duration: .8, stagger: .35, ease: 'power3.inOut', scrollTrigger: { trigger: '.about__want', start: 'top 74%', toggleActions: TA } });
         gsap.fromTo('.about .cgpa, .about__photo', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'power2.inOut', scrollTrigger: { trigger: '.about__spread', start: 'top 85%', end: 'top 35%', scrub: .6 } });
       }
@@ -309,21 +306,27 @@
   $$('[data-dots]').forEach((li) => li.insertAdjacentHTML('beforeend', '<div class="pips" aria-hidden="true">' + '<i></i>'.repeat(+li.dataset.dots) + '</div>'));
 
   /* ---------- AI tools react to the pointer (or a tap) ---------- */
-  // These use translate, rotate and scale, so they never fight the scroll animation, which uses transform
+  // Hover moves the wrapper and scrolling moves the logo inside it, so the two never fight
   if (!calm) {
-    const E = 'cubic-bezier(.3,0,.2,1)';
-    const moves = {
-      '.t-claude': (el) => {
-        $('.lids', el).animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 420 });
-        return el.animate([{ translate: '0 0' }, { translate: '0 -22px', rotate: '-9deg', offset: .22 }, { translate: '0 0', rotate: '0deg', offset: .44 }, { translate: '0 -14px', rotate: '9deg', offset: .66 }, { translate: '0 0', rotate: '0deg', offset: .86 }, { translate: '0 0' }], { duration: 760, easing: 'ease-in-out' });
-      },
-      '.t-anti': (el) => el.animate([{ translate: '0 0' }, { translate: '0 -30px', rotate: '-10deg', scale: '1.06', offset: .32 }, { translate: '0 -24px', rotate: '10deg', scale: '1.06', offset: .62 }, { translate: '0 0', rotate: '0deg', scale: '1' }], { duration: 1300, easing: 'ease-in-out' }),
-      '.t-gem': (el) => el.animate([{ rotate: '0deg', scale: '1' }, { rotate: '90deg', scale: '.6', offset: .28 }, { rotate: '300deg', scale: '1.28', offset: .66 }, { rotate: '360deg', scale: '1' }], { duration: 950, easing: E })
-    };
-    Object.entries(moves).forEach(([s, move]) => {
-      const el = $(s); let busyTool = null;
-      el.closest('li').addEventListener('pointerenter', () => { if (busyTool && busyTool.playState === 'running') return; busyTool = move(el); });
-    });
+    const ico = $$('.tools .ico'), soft = { ease: 'sine.inOut' };
+    const moves = [
+      // Claude Code: stays upright, a soft hop with a blink
+      gsap.timeline({ paused: true, defaults: soft })
+        .to(ico[0], { scaleY: .93, scaleX: 1.04, duration: .16 })
+        .to(ico[0], { y: -18, scaleY: 1.03, scaleX: .985, duration: .34, ease: 'sine.out' })
+        .to('.lids', { opacity: 1, duration: .12, repeat: 1, yoyo: true }, '<.08')
+        .to(ico[0], { y: 0, scaleY: 1, scaleX: 1, duration: .34, ease: 'sine.in' })
+        .to(ico[0], { scaleY: .95, scaleX: 1.03, duration: .12, ease: 'sine.out' })
+        .to(ico[0], { scaleY: 1, scaleX: 1, duration: .4 }),
+      // Antigravity: floats up and drifts back
+      gsap.timeline({ paused: true, defaults: soft })
+        .to(ico[1], { y: -24, duration: .75 }).to(ico[1], { y: 0, duration: .95 }),
+      // Gemini: one slow turn, breathing out and in
+      gsap.timeline({ paused: true, defaults: soft })
+        .to(ico[2], { rotate: 360, duration: 1.4, ease: 'power2.inOut', transformOrigin: '50% 50%' }, 0)
+        .to(ico[2], { scale: 1.16, duration: .7 }, 0).to(ico[2], { scale: 1, duration: .7 }, .7)
+    ];
+    moves.forEach((t, i) => ico[i].closest('li').addEventListener('pointerenter', () => { if (!t.isActive()) t.restart(); }));
   }
 
   /* ---------- Magnetic button (skill preset 3) ---------- */
