@@ -308,6 +308,24 @@
   /* ---------- LeetCode dots ---------- */
   $$('[data-dots]').forEach((li) => li.insertAdjacentHTML('beforeend', '<div class="pips" aria-hidden="true">' + '<i></i>'.repeat(+li.dataset.dots) + '</div>'));
 
+  /* ---------- AI tools react to the pointer (or a tap) ---------- */
+  // These use translate, rotate and scale, so they never fight the scroll animation, which uses transform
+  if (!calm) {
+    const E = 'cubic-bezier(.3,0,.2,1)';
+    const moves = {
+      '.t-claude': (el) => {
+        $('.lids', el).animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 420 });
+        return el.animate([{ translate: '0 0' }, { translate: '0 -22px', rotate: '-9deg', offset: .22 }, { translate: '0 0', rotate: '0deg', offset: .44 }, { translate: '0 -14px', rotate: '9deg', offset: .66 }, { translate: '0 0', rotate: '0deg', offset: .86 }, { translate: '0 0' }], { duration: 760, easing: 'ease-in-out' });
+      },
+      '.t-anti': (el) => el.animate([{ translate: '0 0' }, { translate: '0 -30px', rotate: '-10deg', scale: '1.06', offset: .32 }, { translate: '0 -24px', rotate: '10deg', scale: '1.06', offset: .62 }, { translate: '0 0', rotate: '0deg', scale: '1' }], { duration: 1300, easing: 'ease-in-out' }),
+      '.t-gem': (el) => el.animate([{ rotate: '0deg', scale: '1' }, { rotate: '90deg', scale: '.6', offset: .28 }, { rotate: '300deg', scale: '1.28', offset: .66 }, { rotate: '360deg', scale: '1' }], { duration: 950, easing: E })
+    };
+    Object.entries(moves).forEach(([s, move]) => {
+      const el = $(s); let busyTool = null;
+      el.closest('li').addEventListener('pointerenter', () => { if (busyTool && busyTool.playState === 'running') return; busyTool = move(el); });
+    });
+  }
+
   /* ---------- Magnetic button (skill preset 3) ---------- */
   if (!calm && matchMedia('(hover:hover)').matches) $$('.magnetic').forEach((el) => {
     const x = gsap.quickTo(el, 'x', { duration: .5, ease: 'elastic.out(1,.4)' }), y = gsap.quickTo(el, 'y', { duration: .5, ease: 'elastic.out(1,.4)' });
