@@ -5,5 +5,6 @@ window.SITE = {
   linkedin: '',
   tableau: '',
   resume: '',       // example: 'assets/resume.pdf'
-  trueskyVideo: ''
+  trueskyVideo: '',
+  photo: ''         // example: 'assets/img/samarth.jpg'
 };

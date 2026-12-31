@@ -13,6 +13,8 @@
   });
   $$('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
 
+  if (SITE.photo) { const f = $('[data-photo]'); $('img', f).src = SITE.photo; f.hidden = false; }
+
   /* ---------- Smooth scroll ---------- */
   const lenis = calm ? null : new Lenis({ lerp: .11 });
   if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
@@ -24,7 +26,7 @@
   const edge = (w) => clamp(w * .044, 20, 72);
   function buildHero() {
     D.size(); const w = D.w, h = D.h, small = w <= 820, P = edge(w);
-    S = [D.cloud(), D.text(['SAMARTH', 'NAKATE'], small ? { x: P, y: h * .12, w: w - P * 2, h: h * .5 } : { x: P, y: h * .12, w: w - P * 2, h: h * .62 })]; dirty = true;
+    S = [D.cloud(), D.text(['SAMARTH', 'NAKATE'], small ? { x: P, y: h * .12, w: w - P * 2, h: h * .64 } : { x: P, y: h * .12, w: w - P * 2, h: h * .68 })]; dirty = true;
   }
   function renderHero() {
     const t = calm ? 0 : clamp((hp - .06) / .94);
@@ -33,7 +35,30 @@
     heroEl.style.opacity = o; heroEl.style.visibility = o > .01 ? 'visible' : 'hidden'; heroEl.style.transform = calm ? '' : `translateY(${(intro < 1 ? (1 - o) * 60 : -t * 90).toFixed(1)}px)`;
   }
 
-  /* ---------- E-commerce project: the same dots answer three questions ---------- */
+  /* ---------- E-commerce card: the dots settle into who pays ---------- */
+  const C = new Dots($('#card')), cardEl = $('.proj--ecom'), cardL = $('.labels', cardEl);
+  C.white = '#09090B'; C.sun = '#2563EB';
+  let CS = [], cp = calm ? 1 : 0, cDirty = true;
+  function buildCard() {
+    C.size(); cardL.textContent = '';
+    const w = C.w, h = C.h, small = w <= 820, P = edge(w), top = $('.proj__t', cardEl);
+    const y = small ? top.offsetTop + top.offsetHeight + 62 : h * .25, foot = small ? $('.proj__d', cardEl).offsetHeight + 74 : h * .13;
+    const box = small ? { x: P, y, w: w - P * 2, h: h - y - foot } : { x: w * .47, y, w: w * .53 - P, h: h - y - foot };
+    const s = C.columns(DATA.sub, [2847, 1053], box, small ? 20 : 56);
+    [['73%', '2,847 non-subscribers'], ['27%', '1,053 subscribers']].forEach(([n, t], i) => {
+      const x = box.x + i * (s.cw + s.gap), big = document.createElement('span'), lab = document.createElement('span');
+      big.className = 'n' + (i ? ' s' : ''); big.textContent = n; lab.className = i ? 's' : ''; lab.textContent = t;
+      cardL.append(big, lab);
+      big.style.left = lab.style.left = x + 'px'; big.style.top = s.tops[i] - big.offsetHeight - 10 + 'px'; lab.style.top = box.y + box.h + 12 + 'px';
+      if (!i) { const r = document.createElement('span'); r.textContent = small ? 'of revenue' : 'of revenue comes from'; r.style.left = x + big.offsetWidth + 12 + 'px'; cardL.append(r); r.style.top = s.tops[0] - r.offsetHeight - (small ? 14 : 20) + 'px'; }
+    });
+    CS = [C.cloud(), s]; cDirty = true;
+  }
+  function renderCard() {
+    C.draw(CS[0], CS[1], cp, cp); const o = clamp(cp * 5 - 4); [...cardL.children].forEach((e) => { e.style.opacity = o; });
+  }
+
+  /* ---------- E-commerce page: the same dots answer three questions ---------- */
   const tale = $('.tale'), T = new Dots($('#tale')), scenes = $$('.scene', tale), labels = $('.labels', tale);
   T.white = '#09090B'; T.sun = '#2563EB';
   let TS = [], marks = [], p = 0, tDirty = true;
@@ -49,7 +74,7 @@
     const w = T.w, h = T.h, small = w <= 820, P = edge(w);
     // On phones the chart starts under the longest text of its scene
     const under = (i) => { const r = scenes[i]; return r.offsetTop + r.offsetHeight + 18; };
-    const area = (i, foot) => small ? { x: P, y: under(i), w: w - P * 2, h: h - under(i) - foot } : { x: w * .47, y: h * .13, w: w * .53 - P, h: h * .74 };
+    const area = (i, foot) => small ? { x: P, y: under(i), w: w - P * 2, h: h - under(i) - foot } : { x: w * .5, y: h * .13, w: w * .5 - P, h: h * .74 };
     const sum = (arr, k) => arr.reduce((a, v) => (a[v]++, a), Array(k).fill(0));
     const b0 = area(0, 118), c = T.columns(DATA.cat, sum([...DATA.cat], 4), b0, small ? 10 : 22);
     ['Clothing', 'Accessories', 'Footwear', 'Outerwear'].forEach((t, i) => mark(0, t, b0.x + i * (c.cw + c.gap), b0.y + b0.h + 12));
@@ -80,11 +105,12 @@
     B.size(); const w = B.w, h = B.h, P = clamp(w * .044, 20, 72), inH = $('.contact__in').offsetHeight;
     BS = [B.cloud(), B.text(['SAY HI'], { x: P, y: h * .12, w: w - P * 2, h: Math.max(90, h - inH - h * .17) })]; bDirty = true;
   }
-  const seen = { a: true, b: false, t: false };
+  const seen = { a: true, b: false, t: false, c: false };
+  new IntersectionObserver((e) => { seen.c = e[0].isIntersecting; cDirty = true; }).observe(cardEl);
   new IntersectionObserver((e) => { seen.t = e[0].isIntersecting; tDirty = true; }).observe(tale);
   new IntersectionObserver((e) => { seen.a = e[0].isIntersecting; dirty = true; }).observe(story);
   new IntersectionObserver((e) => { seen.b = e[0].isIntersecting; bDirty = true; }).observe(bye);
-  [[D, '.stage'], [T, '.tale__in'], [B, '.contact']].forEach(([d, s]) => {
+  [[D, '.stage'], [T, '.tale__in'], [C, '.proj--ecom'], [B, '.contact']].forEach(([d, s]) => {
     if (calm || !matchMedia('(hover:hover)').matches) return;
     const el = $(s), m = d.mouse;
     el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); m.tx = e.clientX - r.left; m.ty = e.clientY - r.top; if (m.on < .01) { m.x = m.tx; m.y = m.ty; } m.go = 1; });
@@ -97,7 +123,8 @@
   };
   gsap.ticker.add(() => {
     if (!$('#home').hidden && seen.a && S.length) { if (follow(D.mouse) || dirty) { dirty = false; renderHero(); } }
-    if (!$('#home').hidden && seen.t && TS.length) { if (follow(T.mouse) || tDirty) { tDirty = false; renderTale(); } }
+    if (seen.c && CS.length) { if (follow(C.mouse) || cDirty) { cDirty = false; renderCard(); } }
+    if (seen.t && TS.length) { if (follow(T.mouse) || tDirty) { tDirty = false; renderTale(); } }
     if (seen.b && BS.length) { if (follow(B.mouse) || bDirty) { bDirty = false; B.draw(BS[0], BS[1], bt, 1); } }
   });
 
@@ -114,7 +141,7 @@
         gsap.from(s.chars, { yPercent: 115, rotate: 6, duration: .9, stagger: .035, ease: 'expo.out', scrollTrigger: st });
       };
       const all = (s, f) => $$(s, root).forEach(f);
-      all('.h, .answer h2, .try h2, .decide__q', (el) => wave(el, { trigger: el, start: 'top 88%', toggleActions: TA }));
+      all('.h, .try h2, .decide__q', (el) => wave(el, { trigger: el, start: 'top 88%', toggleActions: TA }));
 
       all('.say', (el) => {
         const s = new SplitText(el, { type: 'words', aria: 'auto' }); splits.push(s);
@@ -137,10 +164,13 @@
         const st = $('.stamp', c); if (st) gsap.from(st, { scale: 3.4, opacity: 0, rotate: 14, duration: .42, ease: 'power4.in', scrollTrigger: { trigger: c, start: 'top 12%', toggleActions: TA } });
       });
       if (root.id === 'home') {
-        const s = new SplitText('.tale__t', { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s);
-        const enter = { trigger: tale, start: 'top 75%', end: 'top top', scrub: .7 };
-        gsap.fromTo(s.chars, { yPercent: 110 }, { yPercent: 0, stagger: .04, ease: 'power3.out', scrollTrigger: enter });
-        gsap.fromTo('.tale__t', { fontStretch: '62%' }, { fontStretch: '125%', ease: 'power2.out', scrollTrigger: enter });
+        // Masthead: the letters rise and widen, then the marker is drawn over what I want
+        const t = $('.about__t'), s = new SplitText(t, { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s);
+        const st = { trigger: t, start: 'top 95%', end: 'top 25%', scrub: .7 };
+        gsap.fromTo(s.chars, { yPercent: 112 }, { yPercent: 0, stagger: .06, ease: 'power3.out', scrollTrigger: st });
+        gsap.fromTo(t, { fontStretch: '62%' }, { fontStretch: '125%', ease: 'power2.out', scrollTrigger: st });
+        gsap.fromTo('.about mark', { '--m': 0 }, { '--m': 1, duration: .8, stagger: .35, ease: 'power3.inOut', scrollTrigger: { trigger: '.about__want', start: 'top 74%', toggleActions: TA } });
+        gsap.fromTo('.about .cgpa, .about__photo', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'power2.inOut', scrollTrigger: { trigger: '.about__spread', start: 'top 85%', end: 'top 35%', scrub: .6 } });
       }
       const sky = $('.proj--sky', root);
       if (sky) {
@@ -150,9 +180,9 @@
         gsap.fromTo('.proj--sky .proj__art', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: sky, start: 'top bottom', end: 'top top', scrub: true } });
       }
 
-      all('.rows li, .hacks li, .team li, .roles li, .steps li', (el) => gsap.from(el, { y: 70, opacity: 0, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 94%', toggleActions: TA } }));
+      all('.rows li, .hacks li, .about__f>div, .team li, .roles li, .steps li', (el) => gsap.from(el, { y: 70, opacity: 0, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 94%', toggleActions: TA } }));
       all('.skills dd', (el) => gsap.from(el.children, { y: '1.1em', opacity: 0, duration: .7, stagger: .04, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: TA } }));
-      all('[data-count]', (el) => { const o = { v: 0 }, n = +el.dataset.count; gsap.to(o, { v: n, duration: 1.5, ease: 'expo.out', onUpdate: () => { el.textContent = o.v.toFixed(2); }, scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: TA } }); });
+      all('[data-count]', (el) => { const o = { v: 0 }, n = +el.dataset.count; gsap.to(o, { v: n, duration: 1.1, ease: 'expo.out', onUpdate: () => { el.textContent = o.v.toFixed(2); }, scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: TA } }); });
       all('.own', (el) => gsap.from(el.children, { clipPath: 'inset(100% 0 0 0)', duration: .9, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: TA } }));
 
       // Project pages
@@ -173,13 +203,13 @@
       if (root.id === 'home') {
         const track = (trigger, start, end, set) => ScrollTrigger.create({ trigger, start, end, onUpdate: (s) => set(s.progress), onRefresh: (s) => set(s.progress) });
         track(story, 'top top', 'bottom 35%', (v) => { hp = v; dirty = true; });
-        track(tale, 'top 45%', () => 'bottom ' + innerHeight * 2.25 + 'px', (v) => { p = v; tDirty = true; });
-        gsap.fromTo('.tale__in', { scale: 1, yPercent: 0, opacity: 1 }, { scale: .9, yPercent: -4, borderRadius: 28, opacity: .55, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.tale+.proj', start: 'top bottom', end: 'top top', scrub: true } });
+        track(cardEl, 'top 70%', 'top 8%', (v) => { cp = v; cDirty = true; });
       }
+      if (root.id === 'case-ecommerce') ScrollTrigger.create({ trigger: tale, start: 'top 45%', end: 'bottom 115%', onUpdate: (s) => { p = s.progress; tDirty = true; }, onRefresh: (s) => { p = s.progress; tDirty = true; } });
       ScrollTrigger.create({ trigger: bye, start: 'top 70%', end: 'top 8%', scrub: true, onUpdate: (s) => { bt = s.progress; bDirty = true; }, onRefresh: (s) => { bt = s.progress; bDirty = true; } });
     });
   }
-  if (calm) addEventListener('scroll', () => { const r = tale.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight * 2.2)); tDirty = true; }, { passive: true });
+  if (calm) addEventListener('scroll', () => { const r = tale.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight)); tDirty = true; }, { passive: true });
 
   /* ---------- Nav ---------- */
   const nav = $('#nav'); let lastY = 0;
@@ -201,7 +231,8 @@
     if (current === 'home' && v !== 'home') homeY = scrollY;
     home.hidden = v !== 'home'; Object.entries(cases).forEach(([k, c]) => { c.hidden = k !== v; });
     const was = current; current = v; document.title = v === 'home' ? 'Samarth Nakate, Data Analyst' : cases[v].dataset.title + ', Samarth Nakate';
-    if (v === 'home' && S.length && !D.w) { buildHero(); buildTale(); }
+    // Canvases can only be measured while their page is showing
+    if (v === 'home') { buildHero(); buildCard(); } else if (v === 'ecommerce') buildTale();
     motion(v === 'home' ? home : cases[v]); if (lenis) lenis.resize(); ScrollTrigger.refresh();
     const el = hash && !cases[hash] && document.getElementById(hash);
     jump(v !== 'home' ? 0 : el && hash !== 'top' ? el.getBoundingClientRect().top + scrollY : was !== 'home' && !hash ? homeY : 0);
@@ -271,13 +302,13 @@
   /* ---------- Start ---------- */
   async function start() {
     try { const f = new FontFace('Archivo Wide', 'url(assets/fonts/archivo.woff2)', { weight: '100 900', stretch: '62% 125%' }); await f.load(); document.fonts.add(f); await document.fonts.load('900 100px Archivo'); } catch (e) { /* falls back to Arial Black */ }
-    buildHero(); buildTale(); buildBye();
+    buildBye();
     const h = location.hash.slice(1); show(view(h), h);
     if (cases[h] || calm || scrollY > 10) { intro = 1; if (cases[h]) enter(h); } else {
       const o = { v: 0 }; gsap.to(o, { v: 1, duration: 2.1, ease: 'power1.inOut', delay: .15, onUpdate: () => { intro = o.v; dirty = true; } });
     }
     let w = innerWidth, ht = innerHeight, tm;
-    addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (innerWidth === w && Math.abs(innerHeight - ht) < 120) return; w = innerWidth; ht = innerHeight; if (current === 'home') { buildHero(); buildTale(); } buildBye(); ScrollTrigger.refresh(); }, 180); });
+    addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (innerWidth === w && Math.abs(innerHeight - ht) < 120) return; w = innerWidth; ht = innerHeight; if (current === 'home') { buildHero(); buildCard(); } else if (current === 'ecommerce') buildTale(); buildBye(); ScrollTrigger.refresh(); }, 180); });
   }
   start();
 })();

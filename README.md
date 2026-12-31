@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. Nothing to install or build.
 
 | File | What it holds |
 |---|---|
-| `config.js` | Links: email, LinkedIn, Tableau, resume, demo video. An empty link stays hidden |
+| `config.js` | Links: email, LinkedIn, Tableau, resume, demo video, photo. An empty link stays hidden |
 | `index.html` | All text, for the homepage and the four project pages |
 | `styles.css` | Colours, type and layout |
 | `dots.js` | The dots and the shapes they form |

@@ -21,7 +21,7 @@
 <header class="nav" id="nav">
   <a href="#top" class="nav__name">Samarth Nakate</a>
   <nav aria-label="Main">
-    <a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
@@ -37,8 +37,6 @@
       <div class="scene scene--name">
         <h1 class="name"><span>Samarth</span> <span>Nakate</span></h1>
         <div class="hero">
-          <p class="hero__role">Data Analyst intern<br>Pune, summer 2027</p>
-          <p class="hero__dots">3,900 dots. Each one is a purchase I analysed.</p>
           <div class="hero__cta">
             <a class="btn btn--sun magnetic" href="#work">See projects</a>
             <a class="btn btn--line" data-link="resume" hidden>Resume</a>
@@ -47,6 +45,25 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="about" id="about" data-nav="dark" aria-labelledby="ab-t">
+    <h2 class="about__t" id="ab-t">About me</h2>
+    <p class="about__want"><mark>Looking for a Data Analyst internship</mark><br><mark>in Pune, May to July 2027.</mark></p>
+    <div class="about__spread">
+      <figure class="about__photo" data-photo hidden><img alt="Samarth Nakate"></figure>
+      <p class="cgpa"><b data-count="9.02">9.02</b><span>CGPA</span></p>
+      <p class="say">I'm a second-year AI and Data Science student at VIT Pune. I like finding out how a business makes money and which numbers matter to it. Then I build something people can use with the answer.</p>
+    </div>
+    <div class="own">
+      <div><span>AI coding tools</span><b>Write the code</b></div>
+      <div class="me"><span>I own</span><b>The problem</b><b>The decisions</b><b>The testing</b></div>
+    </div>
+    <dl class="about__f">
+      <div><dt>Also open to</dt><dd>Business Analyst and Product Analyst internships</dd></div>
+      <div><dt>Learning now</dt><dd>Machine learning with <span style="white-space:nowrap">scikit-learn</span></dd></div>
+      <div><dt>Off screen</dt><dd>Real Madrid, fashion and exploring Pune</dd></div>
+    </dl>
   </section>
 
   <section class="work" id="work" aria-label="Featured projects">
@@ -62,27 +79,14 @@
       </div>
     </a>
 
-    <section class="tale" data-nav="dark" aria-labelledby="tale-t">
-      <div class="tale__in">
-        <canvas id="tale" aria-hidden="true"></canvas>
-        <h2 class="tale__t" id="tale-t">Customer behaviour</h2>
-        <div class="scene">
-          <h3>What do people buy?</h3>
-          <p class="big">45% is clothing.</p>
-        </div>
-        <div class="scene">
-          <h3>Who brings in the money?</h3>
-          <p class="big">73% comes from people who don't subscribe.</p>
-        </div>
-        <div class="scene">
-          <h3>So do subscribers spend more?</h3>
-          <p class="big">No. $59.49 an order, against $59.87.</p>
-          <p class="then">So I'd tie the subscription to spending tiers.</p>
-        </div>
-        <div class="labels" aria-hidden="true"></div>
-        <a class="open tale__open" href="#ecommerce">Open project</a>
+    <a class="proj proj--ecom" href="#ecommerce" data-nav="dark">
+      <div class="proj__in">
+        <canvas id="card" aria-hidden="true"></canvas>
+        <h2 class="proj__t">Customer behaviour</h2>
+        <div class="proj__d"><p>What actually drives spending in an online clothing store?</p><span class="open">Open project</span></div>
+        <div class="labels" role="img" aria-label="Chart. 2,847 non-subscribers bring in 73% of revenue. 1,053 subscribers bring in 27%."></div>
       </div>
-    </section>
+    </a>
 
     <a class="proj proj--yori" href="#yori" data-nav="light">
       <div class="proj__in">
@@ -118,18 +122,7 @@
     </ul>
   </section>
 
-  <section class="about" id="about" data-nav="light">
-    <p class="say">I study AI and Data Science at VIT Pune. I like finding out how a business makes money and which numbers matter to it. Then I build something people can use with the answer.</p>
-    <div class="about__b">
-      <p class="cgpa"><b data-count="9.02">9.02</b><span>CGPA, second year</span></p>
-      <div class="own">
-        <div><span>AI coding tools</span><b>Write the code</b></div>
-        <div class="me"><span>I own</span><b>The problem</b><b>The decisions</b><b>The testing</b></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="skills" data-nav="dark" aria-labelledby="sk-t">
+  <section class="skills" data-nav="light" aria-labelledby="sk-t">
     <h2 class="h" id="sk-t">Skills</h2>
     <dl>
       <div class="core"><dt>Data analysis</dt><dd><span>SQL</span><span>Python</span><span>Pandas</span><span>NumPy</span><span>Tableau</span><span>Matplotlib</span><span>Seaborn</span></dd></div>
@@ -211,13 +204,23 @@
     <dl class="facts"><div><dt>Role</dt><dd>Solo analysis</dd></div><div><dt>Data</dt><dd>3,900 purchases, 18 columns, Kaggle</dd></div><div><dt>Stack</dt><dd>Pandas, MySQL, Tableau</dd></div></dl>
     <a class="btn btn--ink" href="https://github.com/samarthnakate13-commits/ecommerce-customer-behavior-analysis">View on GitHub</a>
   </header>
-  <section class="answer">
-    <h2>Subscribers don't spend more. There are just fewer of them.</h2>
-    <div class="hb" role="img" aria-label="Spend per order: non-subscribers $59.87, subscribers $59.49. Customers: 2,847 and 1,053. Share of revenue: 73% and 27%.">
-      <div><span>Spend per order</span><i style="--w:100%"><b>$59.87</b></i><i class="s" style="--w:99.4%"><b>$59.49</b></i></div>
-      <div><span>Customers</span><i style="--w:100%"><b>2,847</b></i><i class="s" style="--w:37%"><b>1,053</b></i></div>
-      <div><span>Share of revenue</span><i style="--w:100%"><b>73%</b></i><i class="s" style="--w:36.8%"><b>27%</b></i></div>
-      <p class="hb__k"><span>Non-subscribers</span><span class="s">Subscribers</span></p>
+  <section class="tale" data-nav="dark" aria-label="The analysis in three questions">
+    <div class="tale__in">
+      <canvas id="tale" aria-hidden="true"></canvas>
+      <div class="scene">
+        <h2>What do people buy?</h2>
+        <p class="big">45% is clothing.</p>
+      </div>
+      <div class="scene">
+        <h2>Who brings in the money?</h2>
+        <p class="big">73% comes from people who don't subscribe.</p>
+      </div>
+      <div class="scene">
+        <h2>So do subscribers spend more?</h2>
+        <p class="big">No. $59.49 an order, against $59.87.</p>
+        <p class="then">Subscribers bring in less because there are fewer of them.</p>
+      </div>
+      <div class="labels" aria-hidden="true"></div>
     </div>
   </section>
   <section class="decide decide--ink">
@@ -226,10 +229,8 @@
     <p>Subscribers' orders are no bigger today, so the subscription should reward spending more.</p>
   </section>
   <section class="block two">
-    <div><h2 class="h">What people buy</h2>
-      <div class="cols" role="img" aria-label="Purchases: Clothing 1,737, Accessories 1,240, Footwear 599, Outerwear 324."><div style="--h:100%"><b>1,737</b><i></i><span>Clothing</span></div><div style="--h:71.4%"><b>1,240</b><i></i><span>Accessories</span></div><div style="--h:34.5%"><b>599</b><i></i><span>Footwear</span></div><div style="--h:18.7%"><b>324</b><i></i><span>Outerwear</span></div></div></div>
-    <div><h2 class="h">Age barely matters</h2>
-      <div class="cols" role="img" aria-label="Share of revenue: Young adult 26.7%, Middle-aged 25.4%, Adult 24%, Senior 23.9%."><div style="--h:100%"><b>26.7%</b><i></i><span>Young adult</span></div><div style="--h:95.1%"><b>25.4%</b><i></i><span>Middle-aged</span></div><div style="--h:89.9%"><b>24.0%</b><i></i><span>Adult</span></div><div style="--h:89.5%"><b>23.9%</b><i></i><span>Senior</span></div></div></div>
+    <div><h2 class="h">Age barely matters</h2><p class="lead">Each age group brings in about a quarter of the revenue.</p></div>
+    <div class="cols" role="img" aria-label="Share of revenue: Young adult 26.7%, Middle-aged 25.4%, Adult 24%, Senior 23.9%."><div style="--h:100%"><b>26.7%</b><i></i><span>Young adult</span></div><div style="--h:95.1%"><b>25.4%</b><i></i><span>Middle-aged</span></div><div style="--h:89.9%"><b>24.0%</b><i></i><span>Adult</span></div><div style="--h:89.5%"><b>23.9%</b><i></i><span>Senior</span></div></div>
   </section>
   <section class="block">
     <h2 class="h">How I got there</h2>
