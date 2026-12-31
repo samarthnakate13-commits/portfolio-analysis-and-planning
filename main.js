@@ -1,0 +1,251 @@
+(function () {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  history.scrollRestoration = 'manual';
+
+  /* ---------- Links from config.js ---------- */
+  $$('[data-link]').forEach((a) => {
+    const v = SITE[a.dataset.link]; if (!v) { a.hidden = true; return; }
+    a.hidden = false; a.href = a.dataset.link === 'email' ? 'mailto:' + v : v;
+    if (a.dataset.link === 'email') a.textContent = v;
+  });
+  $$('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* ---------- Smooth scroll ---------- */
+  const lenis = calm ? null : new Lenis({ lerp: .11 });
+  if (lenis) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
+  const jump = (y) => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); };
+
+  /* ---------- Dots story ---------- */
+  const story = $('.story'), D = new Dots($('#dots')), scenes = $$('.scene'), labels = $('.labels');
+  let S = [], marks = [], intro = calm ? 1 : 0, p = 0, dirty = true;
+  const mark = (scene, txt, x, y, o = {}) => {
+    const e = document.createElement(o.line ? 'i' : 'span');
+    if (o.line) e.style.height = o.line + 'px'; else e.textContent = txt;
+    if (o.s) e.className = 's'; e.style.left = x + 'px'; e.style.top = y + 'px'; if (o.w) { e.style.width = o.w + 'px'; e.style.whiteSpace = 'normal'; }
+    if (o.mid) e.style.transform = 'translateX(-50%)';
+    labels.append(e); marks.push([scene, e]);
+  };
+  function build() {
+    D.size(); labels.textContent = ''; marks = [];
+    const w = D.w, h = D.h, small = w <= 820, pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || clamp(w * .044, 20, 72);
+    const P = clamp(w * .044, 20, 72);
+    const name = D.text(['SAMARTH', 'NAKATE'], small ? { x: P, y: h * .12, w: w - P * 2, h: h * .5 } : { x: P, y: h * .12, w: w - P * 2, h: h * .62 });
+    const box = small ? { x: P, y: 250, w: w - P * 2, h: h - 250 - 80 } : { x: w * .44, y: h * .15, w: w * .56 - P, h: h * .7 };
+    const sum = (arr, k) => arr.reduce((a, v) => (a[v]++, a), Array(k).fill(0));
+    const c = D.columns(DATA.cat, sum([...DATA.cat], 4), box, small ? 10 : 22);
+    ['Clothing', 'Accessories', 'Footwear', 'Outerwear'].forEach((t, i) => mark(1, t, c.box.x + i * (c.cw + c.gap), box.y + box.h + 12));
+    const sb = small ? { ...box, y: 290, h: h - 290 - 90 } : box;
+    const s = D.columns(DATA.sub, [2847, 1053], sb, small ? 24 : 60);
+    mark(2, '2,847 non-subscribers', sb.x, sb.y + sb.h + 12, { w: s.cw }); mark(2, '1,053 subscribers', sb.x + s.cw + s.gap, sb.y + sb.h + 12, { s: 1, w: s.cw });
+    const tb = small ? { x: P, y: 300, w: w - P * 2, h: h - 300 - 130 } : { ...box, y: h * .2, h: h * .6 };
+    const t = D.strip(tb), y0 = t.base[0] - t.vs * t.maxes[0], y1 = t.base[1];
+    const mx = t.at(59.8); mark(3, '', mx, y0 - 14, { line: y1 - y0 + 14 }); mark(3, 'Average order', mx, y0 - 40, { mid: 1 });
+    mark(3, 'Non-subscribers', tb.x, t.base[0] + 8); mark(3, 'Subscribers', tb.x, t.base[1] + 8, { s: 1 });
+    mark(3, '$100', tb.x + tb.w - 38, t.base[1] + 8); if (!small) mark(3, '$20', tb.x + tb.w * .3, t.base[1] + 8, {}), marks.pop()[1].remove();
+    S = [name, c, s, t]; S.cloud = D.cloud(); dirty = true;
+  }
+  const HOLD = .42;
+  function render() {
+    const f = p * 3, k = Math.min(2, Math.floor(f)), t0 = clamp((f - k - HOLD * .5) / (1 - HOLD)), t = calm ? Math.round(t0) : t0;
+    if (intro < 1) D.draw(S.cloud, S[0], intro, 0);
+    else D.draw(S[k], S[k + 1], t, k === 0 ? 0 : k === 1 ? t : 1);
+    scenes.forEach((e, i) => {
+      let o = i === k ? 1 - clamp(t * 3.2) : i === k + 1 ? clamp(t * 3.2 - 2.2) : 0;
+      if (intro < 1 && i === 0) o = clamp((intro - .7) * 3.3);
+      e.style.opacity = o; e.style.visibility = o > .01 ? 'visible' : 'hidden';
+      e.style.transform = calm ? '' : `translateY(${(i === k ? -t * 90 : (1 - o) * 60).toFixed(1)}px)`;
+    });
+    marks.forEach(([sc, e]) => { e.style.opacity = sc === k ? 1 - clamp(t * 5) : sc === k + 1 ? clamp(t * 6 - 5) : 0; });
+  }
+
+  /* Last screen: the same dots say hi */
+  const B = new Dots($('#bye')), bye = $('.contact'); let BS = [], bt = calm ? 1 : 0, bDirty = false;
+  function buildBye() {
+    B.size(); const w = B.w, h = B.h, P = clamp(w * .044, 20, 72), inH = $('.contact__in').offsetHeight;
+    BS = [B.cloud(), B.text(['SAY HI'], { x: P, y: h * .12, w: w - P * 2, h: Math.max(90, h - inH - h * .17) })]; bDirty = true;
+  }
+  const seen = { a: true, b: false };
+  new IntersectionObserver((e) => { seen.a = e[0].isIntersecting; dirty = true; }).observe(story);
+  new IntersectionObserver((e) => { seen.b = e[0].isIntersecting; bDirty = true; }).observe(bye);
+  [[D, '.stage'], [B, '.contact']].forEach(([d, s]) => {
+    if (calm || !matchMedia('(hover:hover)').matches) return;
+    const el = $(s), m = d.mouse;
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); m.tx = e.clientX - r.left; m.ty = e.clientY - r.top; if (m.on < .01) { m.x = m.tx; m.y = m.ty; } m.go = 1; });
+    el.addEventListener('pointerleave', () => { m.go = 0; });
+  });
+  const follow = (m) => {
+    const g = m.go || 0; if (g === 0 && m.on < .01) { m.on = 0; return false; }
+    m.on += (g - m.on) * .1; const dx = m.tx - m.x, dy = m.ty - m.y; m.x += dx * .16; m.y += dy * .16;
+    return Math.abs(dx) + Math.abs(dy) > .3 || Math.abs(g - m.on) > .01;
+  };
+  gsap.ticker.add(() => {
+    if (!$('#home').hidden && seen.a && S.length) { if (follow(D.mouse) || dirty) { dirty = false; render(); } }
+    if (seen.b && BS.length) { if (follow(B.mouse) || bDirty) { bDirty = false; B.draw(BS[0], BS[1], bt, 1); } }
+  });
+
+  /* ---------- Scroll motion ---------- */
+  const TA = 'play reverse play reverse';
+  let ctx = null, splits = [];
+  function motion(root) {
+    ctx && ctx.revert(); splits.forEach((s) => s.revert()); splits = [];
+    if (calm) return;
+    ctx = gsap.context(() => {
+      // Wave titles: letters widen as they rise (skill preset 9, on the font's width axis)
+      const wave = (el, st, scrub) => {
+        const s = new SplitText(el, { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s);
+        gsap.from(s.chars, { yPercent: 115, rotate: 6, duration: .9, stagger: .035, ease: 'expo.out', scrollTrigger: st });
+      };
+      const all = (s, f) => $$(s, root).forEach(f);
+      all('.h, .answer h2, .try h2, .decide__q', (el) => wave(el, { trigger: el, start: 'top 88%', toggleActions: TA }));
+
+      all('.say', (el) => {
+        const s = new SplitText(el, { type: 'words', aria: 'auto' }); splits.push(s);
+        gsap.fromTo(s.words, { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: .6 } });
+      });
+
+      // Featured projects stack: each one shrinks back as the next slides over it
+      const cards = $$('.proj', root);
+      cards.forEach((c, i) => {
+        const inn = $('.proj__in', c), t = $('.proj__t', c);
+        const s = new SplitText(t, { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s);
+        const enter = { trigger: c, start: 'top 75%', end: 'top top', scrub: .7 };
+        gsap.fromTo(s.chars, { yPercent: 110 }, { yPercent: 0, stagger: .08, ease: 'power3.out', scrollTrigger: enter });
+        gsap.fromTo(t, { fontStretch: '62%' }, { fontStretch: '125%', ease: 'power2.out', scrollTrigger: enter });
+        if (i < cards.length - 1) gsap.to(inn, { scale: .9, yPercent: -4, borderRadius: 28, opacity: .55, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top top', scrub: true } });
+        const a = $$('.shot', c);
+        if (a[0]) gsap.fromTo(a[0], { rotateX: 48, rotateZ: -7, yPercent: 46, scale: .84 }, { rotateX: 0, rotateZ: 0, yPercent: 0, scale: 1, ease: 'power2.out', scrollTrigger: enter });
+        if (a[1]) gsap.fromTo(a[1], { yPercent: 170, rotateZ: 9 }, { yPercent: 0, rotateZ: 0, ease: 'power2.out', scrollTrigger: { ...enter, end: 'top -4%' } });
+        const st = $('.stamp', c); if (st) gsap.from(st, { scale: 3.4, opacity: 0, rotate: 14, duration: .42, ease: 'power4.in', scrollTrigger: { trigger: c, start: 'top 12%', toggleActions: TA } });
+        const bars = $$('.duo__bars i', c); if (bars.length) gsap.from(bars, { scaleY: 0, stagger: .12, ease: 'power3.out', scrollTrigger: enter });
+      });
+      const sky = $('.proj--sky', root);
+      if (sky) {
+        const sc = { trigger: sky, start: 'top 45%', end: 'top -2%', scrub: .8 };
+        gsap.fromTo('.proj--sky .audit', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 42%)', ease: 'none', scrollTrigger: sc });
+        gsap.fromTo('.proj--sky .scan', { left: '100%' }, { left: '42%', ease: 'none', scrollTrigger: sc });
+        gsap.fromTo('.proj--sky .proj__art', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: sky, start: 'top bottom', end: 'top top', scrub: true } });
+      }
+
+      all('.rows li, .hacks li, .team li, .roles li, .steps li', (el) => gsap.from(el, { y: 70, opacity: 0, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 94%', toggleActions: TA } }));
+      all('.skills dd', (el) => gsap.from(el.children, { y: '1.1em', opacity: 0, duration: .7, stagger: .04, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: TA } }));
+      all('[data-count]', (el) => { const o = { v: 0 }, n = +el.dataset.count; gsap.to(o, { v: n, duration: 1.5, ease: 'expo.out', onUpdate: () => { el.textContent = o.v.toFixed(2); }, scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: TA } }); });
+      all('.own', (el) => gsap.from(el.children, { clipPath: 'inset(100% 0 0 0)', duration: .9, stagger: .15, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: TA } }));
+
+      // Project pages
+      all('.wide img, .pair img, .decide img, .sqlrow img', (el) => gsap.fromTo(el, { scale: .86, y: 90 }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 105%', end: 'top 45%', scrub: .6 } }));
+      all('.flow', (el) => {
+        const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 78%', end: innerWidth > 820 ? 'top 28%' : 'bottom 60%', scrub: .6 } });
+        $$(':scope>li', el).forEach((li) => { tl.fromTo(li, { '--on': 0 }, { '--on': 1, duration: .4 }).from(li.children, { opacity: 0, y: 18, duration: .4 }, '<').fromTo(li, { '--ln': 0 }, { '--ln': 1, duration: .8, ease: 'none' }); });
+      });
+      all('.hb i', (el) => gsap.from(el, { scaleX: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: TA } }));
+      all('.cols', (el) => { gsap.from($$('i', el), { scaleY: 0, duration: 1, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 78%', toggleActions: TA } }); });
+      all('.stars', (el) => gsap.from(el.children, { scale: 0, duration: .5, stagger: { each: .0016, from: 'random' }, ease: 'back.out(3)', scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: TA } }));
+      all('.plant, .lock', (el) => gsap.from(el.children, { scale: 0, duration: .5, stagger: .08, ease: 'back.out(2)', scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: TA } }));
+      all('.removes li', (el) => gsap.fromTo(el, { '--cut': 0 }, { '--cut': 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 70%', end: 'top 42%', scrub: .5 } }));
+      all('.next b', (el) => gsap.from(el, { yPercent: 70, ease: 'none', scrollTrigger: { trigger: el.parentNode, start: 'top bottom', end: 'bottom bottom', scrub: .5 } }));
+
+      if (root.id === 'home') ScrollTrigger.create({ trigger: story, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { p = s.progress; dirty = true; }, onRefresh: (s) => { p = s.progress; dirty = true; } });
+      ScrollTrigger.create({ trigger: bye, start: 'top 70%', end: 'top 8%', scrub: true, onUpdate: (s) => { bt = s.progress; bDirty = true; }, onRefresh: (s) => { bt = s.progress; bDirty = true; } });
+    });
+  }
+  if (calm) addEventListener('scroll', () => { const r = story.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight)); dirty = true; }, { passive: true });
+
+  /* ---------- Nav ---------- */
+  const nav = $('#nav'); let lastY = 0;
+  const paintNav = () => {
+    let tone = 'light'; $$('[data-nav]').forEach((s) => { if (s.offsetParent === null) return; const r = s.getBoundingClientRect(); if (r.top <= 32 && r.bottom > 32) tone = s.dataset.nav; });
+    // the white and yellow parts of a dark-blue page still need dark text
+    $$('.case:not([hidden]) :is(.try,.next,.decide)').forEach((s) => { const r = s.getBoundingClientRect(); if (r.top <= 32 && r.bottom > 32) tone = /rgb\((\d+), (\d+), (\d+)/.exec(getComputedStyle(s).backgroundColor).slice(1).reduce((a, v, i) => a + v * [.3, .59, .11][i], 0) > 150 ? 'dark' : 'light'; });
+    nav.classList.toggle('dark', tone === 'dark');
+    const y = scrollY; if (Math.abs(y - lastY) > 6) { nav.classList.toggle('up', y > lastY && y > innerHeight * .5); lastY = y; }
+  };
+  addEventListener('scroll', paintNav, { passive: true });
+  nav.addEventListener('focusin', () => nav.classList.remove('up'));
+
+  /* ---------- Pages and the transition between them ---------- */
+  const home = $('#home'), cases = {}; $$('.case').forEach((c) => { cases[c.id.slice(5)] = c; });
+  const wipe = $('.wipe'), wipeT = $('.wipe span'); let homeY = 0, current = 'home', busy = false, queued = null;
+  const view = (h) => cases[h] ? h : 'home';
+  function show(v, hash) {
+    if (current === 'home' && v !== 'home') homeY = scrollY;
+    home.hidden = v !== 'home'; Object.entries(cases).forEach(([k, c]) => { c.hidden = k !== v; });
+    const was = current; current = v; document.title = v === 'home' ? 'Samarth Nakate, Data Analyst' : cases[v].dataset.title + ', Samarth Nakate';
+    motion(v === 'home' ? home : cases[v]); if (lenis) lenis.resize(); ScrollTrigger.refresh();
+    const el = hash && !cases[hash] && document.getElementById(hash);
+    jump(v !== 'home' ? 0 : el && hash !== 'top' ? el.getBoundingClientRect().top + scrollY : was !== 'home' && !hash ? homeY : 0);
+    ScrollTrigger.update(); paintNav(); nav.classList.remove('up');
+    if (v !== 'home') { const h = $('h1', cases[v]); h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; }
+  }
+  function enter(v) {
+    if (calm || v === 'home') return;
+    const c = cases[v], h = $('h1', c), s = new SplitText(h, { type: 'words,chars', wordsClass: 'w', aria: 'auto' }); splits.push(s);
+    gsap.fromTo(h, { fontStretch: '62%' }, { fontStretch: '125%', duration: 1.3, ease: 'expo.out' });
+    gsap.from(s.chars, { yPercent: 115, duration: 1, stagger: .04, ease: 'expo.out' });
+    gsap.from($$('.lead,.facts>div,.top>.btn,.top>.btns', c), { y: 50, opacity: 0, duration: .9, stagger: .07, delay: .2, ease: 'expo.out' });
+  }
+  function go(hash) {
+    const v = view(hash);
+    if (busy) { queued = hash; return; }
+    if (v === current) { const el = document.getElementById(hash || 'top'); if (v === 'home' && el) { const y = hash === 'top' || !hash ? 0 : el.getBoundingClientRect().top + scrollY; lenis ? lenis.scrollTo(y, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) }) : scrollTo(0, y); } return; }
+    if (calm) { show(v, hash); return; }
+    busy = true; if (lenis) lenis.stop();
+    const c = cases[v]; wipe.style.setProperty('--c', c ? c.dataset.bg : '#2563EB'); wipe.style.setProperty('--k', c ? getComputedStyle(document.documentElement) && ({ mirai: '#D9541E', ecommerce: '#09090B', yori: '#F0A074', truesky: '#FFD83D' })[v] : '#fff');
+    wipeT.textContent = c ? c.dataset.title : 'Samarth';
+    gsap.timeline({ onComplete: () => { busy = false; gsap.set(wipe, { visibility: 'hidden' }); if (queued !== null) { const q = queued; queued = null; go(q); } } })
+      .set(wipe, { visibility: 'visible' })
+      .fromTo(wipe, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .6, ease: 'expo.inOut' })
+      .fromTo(wipeT, { fontStretch: '62%', yPercent: 60 }, { fontStretch: '125%', yPercent: 0, duration: .7, ease: 'expo.out' }, '-=.28')
+      .add(() => { show(v, hash); if (lenis) lenis.start(); })
+      .to(wipeT, { yPercent: -70, opacity: 0, duration: .35, ease: 'power3.in' })
+      .add(() => enter(v))
+      .to(wipe, { clipPath: 'inset(0 0 100% 0)', duration: .6, ease: 'expo.inOut' }, '-=.1')
+      .set(wipeT, { opacity: 1 });
+  }
+  const contactLink = (h) => h === 'contact';
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey) return;
+    const h = a.getAttribute('href').slice(1); e.preventDefault();
+    if (contactLink(h)) { const y = bye.getBoundingClientRect().top + scrollY; lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo(0, y); return; }
+    if (h === 'top' && current !== 'home' && a.closest('.contact__l')) { lenis ? lenis.scrollTo(0) : scrollTo(0, 0); return; }
+    if (location.hash.slice(1) !== h) try { history.pushState(null, '', '#' + h); } catch (err) { /* sandboxed preview */ }
+    go(h);
+  });
+  addEventListener('popstate', () => go(location.hash.slice(1)));
+
+  /* ---------- Yori: the 25% rule ---------- */
+  const pay = $('#pay'), AVG = 45000;
+  const rule = () => {
+    const v = +pay.value, d = (v - AVG) / AVG * 100, held = Math.abs(d) >= 25;
+    $('#payOut').textContent = '₹' + v.toLocaleString('en-IN'); $('#dev').textContent = (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(Math.round(d)) + '%';
+    const st = $('#state'), n = held ? 'Held' : 'Cleared';
+    if (st.textContent !== n) { st.textContent = n; $('#verdict').classList.toggle('ok', !held); if (!calm) gsap.fromTo(st, { scale: 1.5, transformOrigin: '0 100%' }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }); }
+  };
+  pay.addEventListener('input', rule); rule();
+
+  /* ---------- TrueSky: drag to compare ---------- */
+  const cmp = $('.cmp'); $('input', cmp).addEventListener('input', (e) => cmp.style.setProperty('--x', e.target.value + '%'));
+  $('#stars').innerHTML = Array.from({ length: 561 }, (_, i) => `<i${[97, 288, 460].includes(i) ? ' class="f"' : ''}></i>`).join('');
+
+  /* ---------- Magnetic button (skill preset 3) ---------- */
+  if (!calm && matchMedia('(hover:hover)').matches) $$('.magnetic').forEach((el) => {
+    const x = gsap.quickTo(el, 'x', { duration: .5, ease: 'elastic.out(1,.4)' }), y = gsap.quickTo(el, 'y', { duration: .5, ease: 'elastic.out(1,.4)' });
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .3); y((e.clientY - r.top - r.height / 2) * .3); });
+    el.addEventListener('pointerleave', () => { x(0); y(0); });
+  });
+
+  /* ---------- Start ---------- */
+  async function start() {
+    try { const f = new FontFace('Archivo Wide', 'url(assets/fonts/archivo.woff2)', { weight: '100 900', stretch: '62% 125%' }); await f.load(); document.fonts.add(f); await document.fonts.load('900 100px Archivo'); } catch (e) { /* falls back to Arial Black */ }
+    build(); buildBye();
+    const h = location.hash.slice(1); show(view(h), h);
+    if (cases[h] || calm || scrollY > 10) { intro = 1; if (cases[h]) enter(h); } else {
+      const o = { v: 0 }; gsap.to(o, { v: 1, duration: 2.1, ease: 'power1.inOut', delay: .15, onUpdate: () => { intro = o.v; dirty = true; } });
+    }
+    let w = innerWidth, ht = innerHeight, tm;
+    addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { if (innerWidth === w && Math.abs(innerHeight - ht) < 120) return; w = innerWidth; ht = innerHeight; if (current === 'home') build(); buildBye(); ScrollTrigger.refresh(); }, 180); });
+  }
+  start();
+})();
