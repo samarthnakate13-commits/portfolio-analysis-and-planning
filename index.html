@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samarth Nakate, Data Analyst</title>
+<meta name="claude:search" content="A personal portfolio for a data analyst student. 3,900 dots, one per purchase in a real project dataset, form the name and rearrange into charts as you scroll. Four project case studies open with full-screen transitions and include a payroll rule you can try and a star check you can drag. Bold electric blue, yellow and white, scroll-driven animation.">
+<meta name="description" content="Samarth Nakate studies AI and Data Science at VIT Pune and is looking for a paid Data Analyst internship in Pune, May to July 2027.">
+<meta property="og:title" content="Samarth Nakate, Data Analyst">
+<meta property="og:description" content="3,900 purchases, one question: what drives spending? Data analysis and working products.">
+<meta property="og:image" content="assets/img/social.png">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="nav" id="nav">
+  <a href="#top" class="nav__name">Samarth Nakate</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="wipe" aria-hidden="true"><span></span></div>
+
+<!-- ============ HOME ============ -->
+<main id="home">
+
+  <section class="story" id="top" data-nav="light">
+    <div class="stage">
+      <canvas id="dots" aria-hidden="true"></canvas>
+
+      <div class="scene scene--name">
+        <h1 class="name"><span>Samarth</span> <span>Nakate</span></h1>
+        <div class="hero">
+          <p class="hero__role">Data Analyst intern<br>Pune, summer 2027</p>
+          <p class="hero__dots">3,900 dots. Each one is a purchase I analysed.</p>
+          <div class="hero__cta">
+            <a class="btn btn--sun magnetic" href="#work">See projects</a>
+            <a class="btn btn--line" data-link="resume" hidden>Resume</a>
+            <a class="btn btn--line" data-link="github">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene scene--cat">
+        <h2>What do people buy?</h2>
+        <p class="big"><b>45%</b> is clothing.</p>
+      </div>
+      <div class="scene scene--split">
+        <h2>Who brings in the money?</h2>
+        <p class="big"><b>73%</b> comes from people who never subscribed.</p>
+      </div>
+      <div class="scene scene--strip">
+        <h2>So do subscribers spend more?</h2>
+        <p class="big"><b>No.</b> $59.49 an order, against $59.87.</p>
+        <a class="btn btn--sun" href="#ecommerce">See the analysis</a>
+      </div>
+      <div class="labels" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-label="Featured projects">
+
+    <a class="proj proj--mirai" href="#mirai" data-nav="dark">
+      <div class="proj__in">
+        <h2 class="proj__t">Mirai</h2>
+        <div class="proj__d"><p>Billing for small shops that tells the owner what to do next.</p><span class="open">Open project</span></div>
+        <div class="proj__art">
+          <img class="shot shot--a" src="assets/img/mirai-dashboard.webp" width="1800" height="1125" alt="Mirai admin dashboard: 641 orders in October, monthly revenue chart and net profit." loading="lazy">
+          <img class="shot shot--b" src="assets/img/mirai-chat.webp" width="1700" height="734" alt="Mirai chatbot answering 'Give me a business overview' and advising the owner to restock Basmati Rice first." loading="lazy">
+        </div>
+      </div>
+    </a>
+
+    <a class="proj proj--ecom" href="#ecommerce" data-nav="dark">
+      <div class="proj__in">
+        <h2 class="proj__t">Customer behaviour</h2>
+        <div class="proj__d"><p>What actually drives spending in an online clothing store?</p><span class="open">Open project</span></div>
+        <div class="proj__art duo" role="img" aria-label="Chart. Spend per order: $59.87 for non-subscribers, $59.49 for subscribers. Share of revenue: 73% and 27%.">
+          <div class="duo__g"><div class="duo__bars"><i style="--h:99%"><b>$59.87</b></i><i class="s" style="--h:98.4%"><b>$59.49</b></i></div><span>Spend per order</span></div>
+          <div class="duo__g"><div class="duo__bars"><i style="--h:99%"><b>73%</b></i><i class="s" style="--h:36.4%"><b>27%</b></i></div><span>Share of revenue</span></div>
+          <div class="duo__k"><span>Non-subscribers</span><span class="s">Subscribers</span></div>
+        </div>
+      </div>
+    </a>
+
+    <a class="proj proj--yori" href="#yori" data-nav="light">
+      <div class="proj__in">
+        <h2 class="proj__t">Yori</h2>
+        <div class="proj__d"><p>Payroll that holds a suspicious payment before the money goes out.</p><span class="open">Open project</span></div>
+        <div class="proj__art">
+          <img class="shot" src="assets/img/yori-held.webp" width="1800" height="773" alt="Yori admin screen: two October payments, each 45% above the employee's average, are held until Admin decides." loading="lazy">
+          <span class="stamp" aria-hidden="true">Held</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="proj proj--sky" href="#truesky" data-nav="light">
+      <div class="proj__in">
+        <div class="proj__art">
+          <img src="assets/img/hubble-after.webp" width="1000" height="872" alt="Hubble Deep Field photo after cleaning in TrueSky." loading="lazy">
+          <img class="audit" src="assets/img/hubble-audit.webp" width="1000" height="872" alt="The same photo with every star circled by TrueSky's star check." loading="lazy">
+          <i class="scan" aria-hidden="true"></i>
+        </div>
+        <h2 class="proj__t">TrueSky</h2>
+        <div class="proj__d"><p>Cleans night-sky photos, then checks that no star was added or lost.</p><span class="open">Open project</span></div>
+        <small class="credit">Image: NASA/ESA</small>
+      </div>
+    </a>
+  </section>
+
+  <section class="more" data-nav="dark" aria-labelledby="more-t">
+    <h2 class="h" id="more-t">Also built</h2>
+    <ul class="rows">
+      <li style="--c:#2563EB;--k:#fff"><h3>SatQuery AI</h3><p>Asks satellite photos questions in plain English. It called a rural image “urban” with 91.2% confidence, so our pitch became flagging answers it shouldn't be sure about.</p><span>Smart India Hackathon 2026, Team Bug Dealers</span></li>
+      <li style="--c:#FFD83D;--k:#09090B"><h3>SmartCrash</h3><p>Detects a vehicle crash and sends an SMS alert with help nearby. Arduino, GPS, React and Twilio.</p><span>With Avyagraha Sambutwad, Sameer Chopade, Samiksha Bhalerao and Samyak Kocheta. Guide: Prof. Rajesh Dhake</span></li>
+      <li style="--c:#D9541E;--k:#fff"><h3>Number plate reader</h3><p>Reads a plate from a photo and looks up the vehicle. I built the text reading: Tesseract OCR and fixing characters it confuses.</p><span>With Tanvi Rajvaidya, Rishika Marthur, Samyak Kocheta and Yash Salunkhe</span></li>
+    </ul>
+  </section>
+
+  <section class="about" id="about" data-nav="light">
+    <p class="say">I study AI and Data Science at VIT Pune. I like finding out how a business makes money and which numbers matter to it. Then I build something people can use with the answer.</p>
+    <div class="about__b">
+      <p class="cgpa"><b data-count="9.02">9.02</b><span>CGPA, second year</span></p>
+      <div class="own">
+        <div><span>AI coding tools</span><b>Write the code</b></div>
+        <div class="me"><span>I own</span><b>The problem</b><b>The decisions</b><b>The testing</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" data-nav="dark" aria-labelledby="sk-t">
+    <h2 class="h" id="sk-t">Skills</h2>
+    <dl>
+      <div class="core"><dt>Data analysis</dt><dd><span>SQL</span><span>Python</span><span>Pandas</span><span>NumPy</span><span>Tableau</span><span>Matplotlib</span><span>Seaborn</span></dd></div>
+      <div><dt>Statistics</dt><dd><span>Hypothesis testing</span><span>Confidence intervals</span><span>ANOVA</span><span>Regression</span><span>Correlation</span><span>Distributions</span></dd></div>
+      <div><dt>Databases</dt><dd><span>MySQL</span><span>SQLite</span><span>Schema design</span><span>Normalisation</span></dd></div>
+      <div><dt>Used in projects</dt><dd><span>FastAPI</span><span>React</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span><span>REST APIs</span><span>Git and GitHub</span></dd></div>
+      <div><dt>Computer science</dt><dd><span>Java</span><span>Data structures and algorithms</span><span>100+ LeetCode problems</span></dd></div>
+      <div><dt>AI-assisted building</dt><dd><span>Claude Code</span><span>Antigravity</span></dd></div>
+      <div class="now"><dt>Learning now</dt><dd><span>Machine learning with scikit-learn</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="hacks" data-nav="dark" aria-labelledby="hk-t">
+    <h2 class="h" id="hk-t">Hackathons</h2>
+    <ol>
+      <li><h3>TechFiesta '27</h3><p>PICT Pune, team of five. Pehchaan helps first-time borrowers, such as gig workers, get assessed by lenders.</p><b>In progress</b></li>
+      <li><h3>Cosmothon</h3><p>Cosmino, solo. Submitted TrueSky as a working prototype.</p><b>Dec 2026</b></li>
+      <li><h3>Enigma 5.0</h3><p>CSI SIESGST, Mumbai. Cleared round 1 and competed in the offline round 2.</p><b>Sept 2026</b></li>
+      <li><h3>Smart India Hackathon</h3><p>SatQuery AI, on an ISRO problem statement.</p><b>2026</b></li>
+    </ol>
+  </section>
+</main>
+
+<!-- ============ PROJECT PAGES ============ -->
+<article class="case case--mirai" id="case-mirai" data-nav="dark" data-bg="#F3EEE3" data-title="Mirai" hidden>
+  <header class="top">
+    <h1>Mirai</h1>
+    <p class="lead">A billing system for small shops that also tells the owner what to do next.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Full-stack development</dd></div><div><dt>Team</dt><dd>Five, VIT Pune, 2026</dd></div><div><dt>Stack</dt><dd>React, FastAPI, SQLAlchemy, SQLite, scikit-learn, XGBoost</dd></div></dl>
+    <a class="btn btn--ink" href="https://github.com/samarthnakate13-commits/Mirai_Project">View on GitHub</a>
+  </header>
+  <figure class="wide"><img src="assets/img/mirai-dashboard.webp" width="1800" height="1125" alt="Mirai admin dashboard with October orders, profit and a monthly revenue chart."></figure>
+  <section class="say-wrap"><p class="say">Small shops record every sale but rarely use the data. Most dashboards show them numbers and never say what to do about them.</p></section>
+  <section class="block">
+    <h2 class="h">From a sale to an answer</h2>
+    <ol class="flow">
+      <li><b>Cashier bills a sale</b></li>
+      <li><b>Stock and finance update</b></li>
+      <li class="flow__four"><b>Four agents analyse</b><ul><li>Sales</li><li>Customers</li><li>Inventory</li><li>Finance</li></ul></li>
+      <li><b>Coordinator combines</b></li>
+      <li class="end"><b>Chatbot tells the owner</b></li>
+    </ol>
+  </section>
+  <section class="block pair">
+    <figure><img src="assets/img/mirai-billing.webp" width="1800" height="1125" alt="Billing screen with four products in the cart, total 540 rupees." loading="lazy"><figcaption>Cashier: billing</figcaption></figure>
+    <figure><img src="assets/img/mirai-stock.webp" width="1800" height="1125" alt="Stock levels screen: two products out of stock and four low." loading="lazy"><figcaption>Admin: what's running out</figcaption></figure>
+  </section>
+  <section class="decide">
+    <h2>One decision</h2>
+    <p class="decide__q">The chatbot has no language model behind it.</p>
+    <p>Its answers come from rules and live database figures. The trade-off: it understands a limited range of phrasings.</p>
+    <img src="assets/img/mirai-chat.webp" width="1700" height="734" alt="Chatbot reply: revenue so far, low stock count, expenses, and the advice to restock Basmati Rice first." loading="lazy">
+  </section>
+  <section class="block">
+    <h2 class="h">Who built what</h2>
+    <ul class="team"><li class="me"><b>Samarth Nakate</b>Backend, frontend, redesign, connecting the four agents to the app and chatbot</li><li><b>Tanvi Rajvaidya</b>Sales forecasting agent</li><li><b>Samyak Kocheta</b>Customer churn agent</li><li><b>Rishika Marthur</b>Finance prediction agent</li><li><b>Yash Salunkhe</b>Inventory demand agent</li></ul>
+    <p class="fine">Guide: Prof. Rajesh Dhake. August to October 2026 data is synthetic, derived from the public Olist e-commerce dataset and localised to Maharashtra.</p>
+  </section>
+  <a class="next" href="#ecommerce" style="--c:#FFD83D;--k:#09090B"><span>Next</span><b>Customer behaviour</b></a>
+</article>
+
+<article class="case case--ecom" id="case-ecommerce" data-nav="dark" data-bg="#FFD83D" data-title="Customer behaviour" hidden>
+  <header class="top">
+    <h1>Customer behaviour</h1>
+    <p class="lead">What actually drives spending in an online clothing store?</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Solo analysis</dd></div><div><dt>Data</dt><dd>3,900 purchases, 18 columns, Kaggle</dd></div><div><dt>Stack</dt><dd>Pandas, MySQL, Tableau</dd></div></dl>
+    <a class="btn btn--ink" href="https://github.com/samarthnakate13-commits/ecommerce-customer-behavior-analysis">View on GitHub</a>
+  </header>
+  <section class="answer">
+    <h2>Subscribers don't spend more. There are just fewer of them.</h2>
+    <div class="hb" role="img" aria-label="Spend per order: non-subscribers $59.87, subscribers $59.49. Customers: 2,847 and 1,053. Share of revenue: 73% and 27%.">
+      <div><span>Spend per order</span><i style="--w:100%"><b>$59.87</b></i><i class="s" style="--w:99.4%"><b>$59.49</b></i></div>
+      <div><span>Customers</span><i style="--w:100%"><b>2,847</b></i><i class="s" style="--w:37%"><b>1,053</b></i></div>
+      <div><span>Share of revenue</span><i style="--w:100%"><b>73%</b></i><i class="s" style="--w:36.8%"><b>27%</b></i></div>
+      <p class="hb__k"><span>Non-subscribers</span><span class="s">Subscribers</span></p>
+    </div>
+  </section>
+  <section class="decide decide--ink">
+    <h2>What I'd recommend</h2>
+    <p class="decide__q">Tie the subscription to spending tiers.</p>
+    <p>Today it doesn't raise the size of an order, so it should reward people for spending more.</p>
+  </section>
+  <section class="block two">
+    <div><h2 class="h">What people buy</h2>
+      <div class="cols" role="img" aria-label="Purchases: Clothing 1,737, Accessories 1,240, Footwear 599, Outerwear 324."><div style="--h:100%"><b>1,737</b><i></i><span>Clothing</span></div><div style="--h:71.4%"><b>1,240</b><i></i><span>Accessories</span></div><div style="--h:34.5%"><b>599</b><i></i><span>Footwear</span></div><div style="--h:18.7%"><b>324</b><i></i><span>Outerwear</span></div></div></div>
+    <div><h2 class="h">Age barely matters</h2>
+      <div class="cols" role="img" aria-label="Share of revenue: Young adult 26.7%, Middle-aged 25.4%, Adult 24%, Senior 23.9%."><div style="--h:100%"><b>26.7%</b><i></i><span>Young adult</span></div><div style="--h:95.1%"><b>25.4%</b><i></i><span>Middle-aged</span></div><div style="--h:89.9%"><b>24.0%</b><i></i><span>Adult</span></div><div style="--h:89.5%"><b>23.9%</b><i></i><span>Senior</span></div></div></div>
+  </section>
+  <section class="block">
+    <h2 class="h">How I got there</h2>
+    <ol class="steps">
+      <li><b>Clean</b><span>Filled 37 missing ratings with the category median. Removed a duplicate column.</span></li>
+      <li><b>Prepare</b><span>Added age group and days between purchases.</span></li>
+      <li><b>Ask</b><span>Ten business questions in SQL, using CTEs, subqueries and window functions.</span></li>
+      <li><b>Show</b><span>An interactive Tableau dashboard.</span></li>
+    </ol>
+  </section>
+  <section class="block sqlrow">
+    <figure class="sql"><figcaption>Question 8: top three products in each category</figcaption><pre tabindex="0"><code><em>SELECT</em> category, item_purchased, purchase_count
+<em>FROM</em> (
+  <em>SELECT</em> category, item_purchased,
+    <em>COUNT</em>(*) <em>AS</em> purchase_count,
+    <em>ROW_NUMBER</em>() <em>OVER</em> (
+      <em>PARTITION BY</em> category
+      <em>ORDER BY</em> <em>COUNT</em>(*) <em>DESC</em>
+    ) <em>AS</em> rn
+  <em>FROM</em> cleaned_customer_shopping_behavior
+  <em>GROUP BY</em> category, item_purchased
+) ranked
+<em>WHERE</em> rn &lt;= 3
+<em>ORDER BY</em> category, purchase_count <em>DESC</em>;</code></pre></figure>
+    <figure><img src="assets/img/tableau.webp" width="1179" height="651" alt="The Tableau dashboard with filters, average purchase of 59.76 dollars and 3,900 customers." loading="lazy"><figcaption>The Tableau dashboard <a data-link="tableau" hidden>Open it live</a></figcaption></figure>
+  </section>
+  <a class="next" href="#yori" style="--c:#26323D;--k:#fff"><span>Next</span><b>Yori</b></a>
+</article>
+
+<article class="case case--yori" id="case-yori" data-nav="light" data-bg="#26323D" data-title="Yori" hidden>
+  <header class="top">
+    <h1>Yori</h1>
+    <p class="lead">Payroll for four roles that holds a suspicious payment before the money goes out.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Built end to end, solo</dd></div><div><dt>For</dt><dd>DBMS course, VIT Pune, 2026</dd></div><div><dt>Stack</dt><dd>React, Node.js, Express, MySQL (16 tables), Python, Gemini API</dd></div></dl>
+    <a class="btn btn--paper" href="https://github.com/samarthnakate13-commits/payroll-management-system">View on GitHub</a>
+  </header>
+  <section class="try" id="try">
+    <h2>Try to slip a wrong salary past it</h2>
+    <div class="try__grid">
+      <div class="try__in">
+        <p class="try__avg"><span>Recent average</span><b>₹45,000</b></p>
+        <label for="pay">This month</label>
+        <output id="payOut" for="pay">₹80,000</output>
+        <input type="range" id="pay" min="20000" max="90000" step="500" value="80000">
+        <div class="band" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="try__out" id="verdict" aria-live="polite"><span id="dev">+78%</span><b id="state">Held</b></div>
+    </div>
+  </section>
+  <section class="say-wrap"><p class="say">A wrong salary entry often gets noticed only after it is paid. Yori compares each payment with the employee's last three months and stops anything more than 25% away until Admin decides.</p></section>
+  <figure class="wide"><img src="assets/img/yori-held.webp" width="1800" height="773" alt="Two October payments held at 45% above average, with Approve, Dismiss and Reject buttons." loading="lazy"></figure>
+  <section class="block">
+    <h2 class="h">Four roles, four views</h2>
+    <ul class="roles"><li><b>Employee</b><span>Checks in, applies for leave, reads payslips, asks the chatbot</span></li><li><b>Leader</b><span>Confirms the team's attendance and approves leave</span></li><li><b>HR</b><span>Sets salaries, handles corrections and escalated questions</span></li><li><b>Admin</b><span>Runs payroll and decides on held payments</span></li></ul>
+  </section>
+  <section class="block pair">
+    <figure><img src="assets/img/yori-hr.webp" width="1800" height="1125" alt="HR dashboard: 82 employees, six pending corrections, two payments on hold." loading="lazy"><figcaption>HR</figcaption></figure>
+    <figure><img src="assets/img/yori-payslips.webp" width="1800" height="1125" alt="Employee payslips: October is on hold, earlier months are paid." loading="lazy"><figcaption>Employee</figcaption></figure>
+  </section>
+  <section class="decide">
+    <h2>One decision</h2>
+    <p class="decide__q">Payroll can be re-run until the month is marked paid. Then it locks.</p>
+    <p>Mistakes stay fixable before money moves, and paid records stay untouched after.</p>
+    <div class="lock" aria-hidden="true"><i>Run</i><i>Run again</i><i>Run again</i><i class="l">Paid, locked</i></div>
+  </section>
+  <p class="fine fine--solo">Screens show demo data.</p>
+  <a class="next" href="#truesky" style="--c:#0D0B21;--k:#fff"><span>Next</span><b>TrueSky</b></a>
+</article>
+
+<article class="case case--sky" id="case-truesky" data-nav="light" data-bg="#0D0B21" data-title="TrueSky" hidden>
+  <header class="top">
+    <h1>TrueSky</h1>
+    <p class="lead">Clean the sky. Keep it true.</p>
+    <dl class="facts"><div><dt>Role</dt><dd>Solo</dd></div><div><dt>For</dt><dd>Cosmothon, Pune, December 2026</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, OpenCV, astropy, photutils, React, TypeScript</dd></div></dl>
+    <div class="btns"><a class="btn btn--sun" href="https://github.com/samarthnakate13-commits/TrueSky">View on GitHub</a><a class="btn btn--line" data-link="trueskyVideo" hidden>Watch the demo</a></div>
+  </header>
+  <section class="cmp-wrap">
+    <div class="cmp" style="--x:50%">
+      <img src="assets/img/hubble-after.webp" width="1000" height="872" alt="Hubble Deep Field after cleaning.">
+      <img class="cmp__b" src="assets/img/hubble-audit.webp" width="1000" height="872" alt="Star check of the same photo: kept stars circled in green, lost or added ones marked in red.">
+      <i class="cmp__l" aria-hidden="true"></i>
+      <input type="range" min="0" max="100" value="50" aria-label="Reveal the star check">
+    </div>
+    <p class="cmp__k"><span class="g">Star kept</span><span class="r">Lost or added, flagged</span><small>Hubble Deep Field, NASA/ESA</small></p>
+  </section>
+  <section class="say-wrap"><p class="say">AI tools can change a photo without showing what changed. TrueSky compares every star before and after cleaning, and flags anything lost, added or dimmed.</p></section>
+  <section class="block proof">
+    <div><p class="proof__n"><b>558</b> of 561</p><p>stars in a 40-photo stack confirmed by the individual photos. The other 3 were flagged.</p><div class="stars" id="stars" aria-hidden="true"></div></div>
+    <div><p class="proof__n"><b>10</b> of 10</p><p>planted errors caught: five fake stars and five dimmed ones.</p><div class="plant" aria-hidden="true"><i>Fake</i><i>Fake</i><i>Fake</i><i>Fake</i><i>Fake</i><i class="d">Dimmed</i><i class="d">Dimmed</i><i class="d">Dimmed</i><i class="d">Dimmed</i><i class="d">Dimmed</i></div></div>
+  </section>
+  <section class="block">
+    <h2 class="h">What it removes</h2>
+    <ul class="removes"><li>Hot pixels</li><li>Satellite trails</li><li>Light-pollution glow</li><li>Grain</li></ul>
+  </section>
+  <figure class="wide"><img src="assets/img/truesky-app.webp" width="1800" height="1155" alt="TrueSky results screen: Truth Check score 98.9 for the Hubble photo with a before and after slider." loading="lazy"></figure>
+  <a class="next" href="#mirai" style="--c:#F3EEE3;--k:#111"><span>Next</span><b>Mirai</b></a>
+</article>
+
+<!-- ============ CONTACT ============ -->
+<footer class="contact" id="contact" data-nav="light">
+  <canvas id="bye" aria-hidden="true"></canvas>
+  <div class="contact__in">
+    <h2>Hiring a data analyst intern in Pune for summer 2027?</h2>
+    <a class="mail" data-link="email"></a>
+    <p class="contact__l"><a data-link="github">GitHub</a><a data-link="linkedin" hidden>LinkedIn</a><a data-link="tableau" hidden>Tableau Public</a><a data-link="resume" hidden>Resume</a><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="assets/js/purchases.js"></script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/SplitText.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script src="dots.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
